@@ -130,55 +130,25 @@ public abstract class BaseObject : MonoBehaviour
         if (EventManager.Instance != null) UnregisterEventHandlers();
     }
 
-    #region Syncing
-    #region Module System
-    public byte GetModuleId()
-    {
-        byte result = _nextModuleId;
-        _nextModuleId++;
-        return result;
-    }
-    public void PullModulesFromServer()
-    {
-        for (byte i = 0; i < _nextModuleId; i++)
-        {
-            ModuleSyncManager.PullFromServer(new ModuleID(UID, i));
-        }
-    }
-    public void UnregisterModules()
-    {
-        for (byte i = 0; i < _nextModuleId; i++)
-        {
-            ModuleSyncManager.UnregisterModuleAndListeners(new ModuleID(UID, i));
-        }
-    }
-    protected bool TryGetModule<T>(byte localModuleId, out T module) where T : BaseObjectModule
-    {
-        module = null;
-        return ModuleSyncManager.TryGetModule(new ModuleID(UID, localModuleId), out module);
-    }
-    #endregion
+    #region Object State
 
-    #region Object State System
     public virtual ObjectState GetObjectState(bool significantOnly = true)
     {
         ObjectState objectState = new();
-        
+
         return objectState;
     }
     public virtual void SetObjectState(ObjectState objectState, bool significantOnly = true)
     {
-        
+
     }
     public async void PullStateFromServer(bool significantOnly = true)
     {
         SetObjectState(await ObjectManager.GetObjectState_Server(UID, significantOnly));
     }
-    #endregion
 
     public void ResyncWithServer(ObjectState objectStateOverride = null, bool significantOnly = true)
     {
-        PullModulesFromServer();
         if (objectStateOverride != null) SetObjectState(objectStateOverride, significantOnly);
         else PullStateFromServer();
     }

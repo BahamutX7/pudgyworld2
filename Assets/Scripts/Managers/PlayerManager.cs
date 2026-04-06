@@ -14,12 +14,14 @@ public class PlayerManager : NetworkBehaviour
     [SerializeField] private List<PlayerID> _playerList = new List<PlayerID>();
     [SerializeField] private Dictionary<PlayerID, Player> _playerCharacters = new Dictionary<PlayerID, Player>();
 
-    [ServerRpc]
     public void CheckSpawnedCharacters()
     {
+        if (!isServer) return;
         if (CurrentPlayers.Count == 0) { Debug.LogWarning("(PlayerManager) No players to check."); return; }
+        if (!RegistryManager.CommonIDs.TryGetValue(CommonID.Player, out string playerPrefabId) || string.IsNullOrEmpty(playerPrefabId)) { Debug.LogError($"(PlayerManager) The Registry doesn't define a PrefabID for the CommonID {CommonID.Player}"); return; }
 
-        string playerPrefabId = RegistryManager.CommonIDs[CommonID.Player];
+        Debug.Log($"(PlayerManager) Checking Spawned Characters...");
+
         foreach (var player in CurrentPlayers)
         {
             if (_playerCharacters.ContainsKey(player)) continue;
@@ -86,7 +88,6 @@ public class PlayerManager : NetworkBehaviour
 
     private void HandleLoadingComplete()
     {
-        if (isFullySpawned) CheckSpawnedCharacters();
-        else QueueOnSpawned(CheckSpawnedCharacters);
+        CheckSpawnedCharacters();
     }
 }

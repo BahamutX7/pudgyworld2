@@ -43,13 +43,6 @@ public class Ragdoll : BaseMisc
         _source = source;
         _thrownObj = thrownObj;
 
-        // return ragdoll early if _thrownObj is a character
-        if (_thrownObj is BaseCharacter)
-        {
-            RagdollManager.ReturnRagdoll(this);
-            return;
-        }
-
         SetFreeze(false);
 
         if (thrownObj.TryGetComponent(out Collider collider)) collider.enabled = false;

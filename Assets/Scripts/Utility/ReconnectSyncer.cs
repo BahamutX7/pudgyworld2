@@ -29,16 +29,12 @@ public class ReconnectSyncer : NetworkBehaviour, ILoadStep
         }
 
         ProgressTracker objectSpawningTracker = new();
-        ProgressTracker ragdollResyncTracker = new();
 
         progressTracker.TrackSubprocesses(
-            objectSpawningTracker, 
-            ragdollResyncTracker
+            objectSpawningTracker
         );
 
         await ObjectManager.SetAllRegisteredObjectsAsync(await GetServerObjectRegistry(), objectSpawningTracker);
-
-        await RagdollManager.SetAllActiveRagdollsAsync(await GetServerRagdollIDs(), ragdollResyncTracker);
     }
     #endregion
 
@@ -55,14 +51,6 @@ public class ReconnectSyncer : NetworkBehaviour, ILoadStep
         if (ObjectManager.Instance == null) return null;
 
         return Task.FromResult(ObjectManager.GetAllRegisteredObjects());
-    }
-
-    [ServerRpc(requireOwnership: false)]
-    private Task<List<RagdollID>> GetServerRagdollIDs()
-    {
-        if (RagdollManager.Instance == null) return null;
-
-        return Task.FromResult(RagdollManager.GetAllActiveRagdolls());
     }
 
     private void HandleLoadingComplete()

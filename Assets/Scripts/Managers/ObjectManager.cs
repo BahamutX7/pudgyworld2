@@ -70,9 +70,6 @@ public class ObjectManager : NetworkBehaviour
 
         if (fromServer || Instance.isServer)
         {
-            // destroy syncer
-            obj.UnregisterModules();
-
             bool isNetworked = obj.gameObject.TryGetComponent(out NetworkBehaviour _);
             
             if (!isNetworked)

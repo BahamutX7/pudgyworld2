@@ -1057,59 +1057,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1234995855
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1234995856}
-  - component: {fileID: 1234995857}
-  m_Layer: 0
-  m_Name: ModuleSyncManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1234995856
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1234995855}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1234995857
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1234995855}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fd20a56efc233a42855cd1f55d7d858, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ModuleSyncManager
-  _networkRules: {fileID: 0}
-  _visitiblityRules: {fileID: 0}
-  _isSetup: 0
-  _prefabId: -2147483648
-  _componentIndex: -2147483648
-  _shouldBePooled: 0
-  _parent: {fileID: 0}
-  _invertedPathToNearestParent: 
-  _directChildren: []
 --- !u!1 &1384143880
 GameObject:
   m_ObjectHideFlags: 0
@@ -1205,6 +1152,7 @@ GameObject:
   - component: {fileID: 1839969274}
   - component: {fileID: 1839969276}
   - component: {fileID: 1839969275}
+  - component: {fileID: 1839969277}
   m_Layer: 0
   m_Name: NetworkManager
   m_TagString: Untagged
@@ -1262,7 +1210,7 @@ MonoBehaviour:
   _startServerFlags: 9
   _startClientFlags: 7
   _cookieScope: 1
-  _dontDestroyOnLoad: 0
+  _dontDestroyOnLoad: 1
   _transport: {fileID: 1839969275}
   _networkPrefabs: {fileID: 11400000, guid: 2810300d9445b814da38c2875bb408e6, type: 2}
   _networkAssets: {fileID: 11400000, guid: b12260128be929d46bb2d7e2d45f79ec, type: 2}
@@ -1271,6 +1219,18 @@ MonoBehaviour:
   _authenticator: {fileID: 0}
   _tickRate: 20
   _patchLingeringProcessBug: 0
+--- !u!114 &1839969277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1839969273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d28ccb630d18c71468d3091dfe37bbae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NetworkEventInvoker
 --- !u!4 &1904972224 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6519089460777548117, guid: fe2a3123d8d5c1e4d9892e982edff309, type: 3}
@@ -1616,7 +1576,6 @@ SceneRoots:
   - {fileID: 1608793633}
   - {fileID: 1027010609}
   - {fileID: 1128840422}
-  - {fileID: 1234995856}
   - {fileID: 781488946238791383}
   - {fileID: 391360937}
   - {fileID: 7842782145689022704}
