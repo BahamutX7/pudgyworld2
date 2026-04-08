@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66869b09091574e4c972f42f5ae2268e, type: 3}
+  m_Name: NetworkPrefabs
+  m_EditorClassIdentifier: PurrNet.Runtime::PurrNet.NetworkPrefabs
+  autoGenerate: 1
+  networkOnly: 1
+  poolByDefault: 0
+  folder: {fileID: 102900000, guid: d9e25b10b0289d643a7ac73bf71a9a6f, type: 3}
+  linkedNetworkPrefabs: []
+  prefabs:
+  - guid: bf381a79b58c8494d9c52b7fbef7bbec
+    prefab: {fileID: 6503543894633069072, guid: bf381a79b58c8494d9c52b7fbef7bbec, type: 3}
+    pooled: 0
+    warmupCount: 5
+  - guid: 04ed4504c1e0326428bf5950e5e3ead6
+    prefab: {fileID: 3227209311618350310, guid: 04ed4504c1e0326428bf5950e5e3ead6, type: 3}
+    pooled: 0
+    warmupCount: 5
+  - guid: 709c2044371f6aa4fa168ffd4ce25f62
+    prefab: {fileID: 5697033799783070296, guid: 709c2044371f6aa4fa168ffd4ce25f62, type: 3}
+    pooled: 0
+    warmupCount: 5
