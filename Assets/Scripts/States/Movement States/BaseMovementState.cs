@@ -1,7 +1,6 @@
 using BlueMuffinGames.Tools.StateMachine;
 using UnityEngine;
 
-[RequireComponent(typeof(MovementStateNode))]
 public abstract class BaseMovementState : State
 {
     [Header("Permissions")]

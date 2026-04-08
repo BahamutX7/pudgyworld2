@@ -5,9 +5,8 @@ using UnityEngine.InputSystem;
 public class PlayerInputEvents : MonoBehaviour
 {
     public event Action<Vector2> Move = delegate { };
-    public event Action SlidePressed = delegate { };
-    public event Action SlideReleased = delegate { };
-    public event Action Jump = delegate { };
+    public event Action<bool> SlidePressed = delegate { };
+    public event Action<bool> JumpPressed = delegate { };
 
     public void OnMove(InputAction.CallbackContext context)
     {
@@ -19,10 +18,10 @@ public class PlayerInputEvents : MonoBehaviour
         switch (context.phase)
         {
             case InputActionPhase.Performed:
-                SlidePressed?.Invoke();
+                SlidePressed?.Invoke(true);
                 break;
             case InputActionPhase.Canceled:
-                SlideReleased?.Invoke();
+                SlidePressed?.Invoke(false);
                 break;
         }
     }
@@ -32,7 +31,10 @@ public class PlayerInputEvents : MonoBehaviour
         switch (context.phase)
         {
             case InputActionPhase.Performed:
-                Jump?.Invoke();
+                JumpPressed?.Invoke(true);
+                break;
+            case InputActionPhase.Canceled:
+                JumpPressed?.Invoke(false);
                 break;
         }
     }

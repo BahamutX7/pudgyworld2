@@ -6,11 +6,9 @@ using UnityEngine;
 public struct RagdollID : IPackedAuto
 {
     public readonly ushort uid;
-    public readonly ObjectState objectState;
 
-    public RagdollID(ushort uid, ObjectState objectState)
+    public RagdollID(ushort uid)
     {
         this.uid = uid;
-        this.objectState = objectState;
     }
 }

@@ -25,6 +25,7 @@ public class PlayerManager : NetworkBehaviour
         foreach (var player in CurrentPlayers)
         {
             if (_playerCharacters.ContainsKey(player)) continue;
+            if (localPlayer.HasValue && player == localPlayer.Value) continue; // don't spawn a player for the server
 
             if (!ObjectManager.TrySpawnObject_Server(new SpawnObjectArgs(playerPrefabId), out BaseObject obj, player)) continue;
             if (obj is not Player newPlayer) continue;

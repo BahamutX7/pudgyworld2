@@ -129,28 +129,4 @@ public abstract class BaseObject : MonoBehaviour
     {
         if (EventManager.Instance != null) UnregisterEventHandlers();
     }
-
-    #region Object State
-
-    public virtual ObjectState GetObjectState(bool significantOnly = true)
-    {
-        ObjectState objectState = new();
-
-        return objectState;
-    }
-    public virtual void SetObjectState(ObjectState objectState, bool significantOnly = true)
-    {
-
-    }
-    public async void PullStateFromServer(bool significantOnly = true)
-    {
-        SetObjectState(await ObjectManager.GetObjectState_Server(UID, significantOnly));
-    }
-
-    public void ResyncWithServer(ObjectState objectStateOverride = null, bool significantOnly = true)
-    {
-        if (objectStateOverride != null) SetObjectState(objectStateOverride, significantOnly);
-        else PullStateFromServer();
-    }
-    #endregion
 }

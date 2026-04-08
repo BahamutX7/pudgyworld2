@@ -106,42 +106,6 @@ public class Ragdoll : BaseMisc
         _processedColliders.Clear();
     }
 
-    public override ObjectState GetObjectState(bool significantOnly = true)
-    {
-        var result = base.GetObjectState(significantOnly);
-        if (HasObject) result.Add(new RagdollState(Source, this));
-        return result;
-    }
-
-    public override void SetObjectState(ObjectState objectState, bool significantOnly = true)
-    {
-        base.SetObjectState(objectState, significantOnly);
-        if (!objectState.TryGetState(out RagdollState ragdollState)) return;
-
-        if (ragdollState.thrownObjectUID > 0)
-        {
-            if (!ObjectManager.TryGetObject(ragdollState.thrownObjectUID, out BaseObject thrownObject)) return;
-
-            if (!thrownObject.transform.TryGetMesh(out Mesh mesh, out Vector3 size, nestedLevelsToCheck: 2)) { Debug.LogError($"(Ragdoll) Failed to find a mesh on the thrown object {thrownObject.UID}"); return; }
-            _meshCollider.sharedMesh = mesh;
-            _meshCollider.enabled = true;
-
-            ParentObject(thrownObject);
-        }
-
-        if (ragdollState.sourceUID > 0 && ObjectManager.TryGetObject(ragdollState.sourceUID, out BaseObject sourceObj) && sourceObj is BaseCharacter castedSource)
-        {
-            _source = castedSource;
-        }
-        
-        if (Source != null && Source.OwnerIsLocalPlayer)
-        {
-            transform.ApplyTransformState(ragdollState.ragdollTransformState);
-            Rigidbody.linearVelocity = ragdollState.ragdollRigidbodyLinearVelocity;
-            Rigidbody.angularVelocity = ragdollState.ragdollRigidbodyAngularVelocity;
-        }
-    }
-
     private void RegisterColliderEvents()
     {
         _colliderEvents.CollisionEnter += HandleCollisionEnter;

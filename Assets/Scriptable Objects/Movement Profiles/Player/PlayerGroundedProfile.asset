@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a19101bb09a9fdc4e9806da41db52f98, type: 3}
   m_Name: PlayerGroundedProfile
   m_EditorClassIdentifier: Assembly-CSharp::MovementProfile
-  _movementSpeed: 5
-  _acceleration: 2.5
+  _movementSpeed: 3
+  _acceleration: 9
   _deceleration: 4

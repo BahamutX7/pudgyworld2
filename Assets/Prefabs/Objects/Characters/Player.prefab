@@ -142,9 +142,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SlideMovementState
   _canMove: 1
   _canRotate: 1
-  _canFall: 1
-  _useGravity: 1
-  _useDeceleration: 1
+  _canFall: 0
+  _useGravity: 0
+  _useDeceleration: 0
   _defaultDuration: 0.25
 --- !u!1 &3631461975902126125
 GameObject:
@@ -192,12 +192,13 @@ GameObject:
   - component: {fileID: 3630582763522380975}
   - component: {fileID: 2436333532041053856}
   - component: {fileID: 5346639444023176442}
-  - component: {fileID: 8208189577034222636}
-  - component: {fileID: 4000917158286214851}
+  - component: {fileID: 2976553348407523672}
+  - component: {fileID: 7946562712945352868}
   - component: {fileID: 7098269094954581746}
   - component: {fileID: 3675057347956668882}
   - component: {fileID: 4081419847973741938}
   - component: {fileID: 5026526525224037505}
+  - component: {fileID: 3708464746586895247}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -274,7 +275,7 @@ MonoBehaviour:
   _characterData: {fileID: 11400000, guid: 878d6b9e0eb95e547b2ff96eb1d78fe4, type: 2}
   _handTransform: {fileID: 4818525491443316410}
   _playerInputIndex: 0
---- !u!114 &8208189577034222636
+--- !u!114 &2976553348407523672
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -283,9 +284,34 @@ MonoBehaviour:
   m_GameObject: {fileID: 6503543894633069072}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 35e477f05c7f03b4eb437a60baba5995, type: 3}
+  m_Script: {fileID: 11500000, guid: 8fe18fec9cdc85e44a208555588da8c5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementSyncer
+  _networkRules: {fileID: 0}
+  _visitiblityRules: {fileID: 0}
+  _isSetup: 0
+  _prefabId: -2147483648
+  _componentIndex: -2147483648
+  _shouldBePooled: 0
+  _parent: {fileID: 0}
+  _invertedPathToNearestParent: 
+  _directChildren: []
+  _positionDifferenceThreshold: 3
+  _eulerAngleDifferenceThreshold: 30
+  _scaleDifferenceThreshold: 1
+  _velocityDifferenceThreshold: 10
+--- !u!114 &7946562712945352868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6503543894633069072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd58f42794bf60f429c02348b4167529, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovementStateMachine
   _states:
   - {fileID: 7783545963196778476}
   - {fileID: 643328259781379579}
@@ -297,32 +323,7 @@ MonoBehaviour:
   _inputDirection: {x: 0, y: 0}
   _currentSpeed: 0
   _currentVelocity: {x: 0, y: 0, z: 0}
---- !u!114 &4000917158286214851
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6503543894633069072}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b75530599bfcfa49ae4ecfe6ed3d21e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PurrNet.Runtime::PurrNet.StateMachine.StateMachine
-  _networkRules: {fileID: 0}
-  _visitiblityRules: {fileID: 0}
-  _isSetup: 0
-  _prefabId: -2147483648
-  _componentIndex: -2147483648
-  _shouldBePooled: 0
-  _parent: {fileID: 0}
-  _invertedPathToNearestParent: 
-  _directChildren: []
-  _ownerAuth: 0
-  _states:
-  - {fileID: 8781667415416812237}
-  - {fileID: 6761963314410513663}
-  - {fileID: 5281043645302813229}
+  _baseMovementState: {fileID: 0}
 --- !u!114 &7098269094954581746
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -380,10 +381,10 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 1
+  m_Constraints: 84
   m_CollisionDetection: 0
 --- !u!195 &5026526525224037505
 NavMeshAgent:
@@ -407,6 +408,37 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &3708464746586895247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6503543894633069072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 817fe5016bd0a2a49a95b6eb338bb132, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PurrNet.Runtime::PurrNet.NetworkTransform
+  _networkRules: {fileID: 0}
+  _visitiblityRules: {fileID: 0}
+  _isSetup: 0
+  _prefabId: -2147483648
+  _componentIndex: -2147483648
+  _shouldBePooled: 0
+  _parent: {fileID: 0}
+  _invertedPathToNearestParent: 
+  _directChildren: []
+  _syncPosition: 1
+  _syncRotation: 1
+  _syncScale: 1
+  _syncParent: 1
+  _interpolateSettings: 7
+  _minBufferSize: 1
+  _maxBufferSize: 2
+  _characterControllerPatch: 0
+  _ownerAuth: 0
+  _interpolationTiming: 0
 --- !u!1 &6944349776628596762
 GameObject:
   m_ObjectHideFlags: 0
@@ -475,9 +507,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GroundedMovementState
   _canMove: 1
   _canRotate: 1
-  _canFall: 1
-  _useGravity: 1
-  _useDeceleration: 1
+  _canFall: 0
+  _useGravity: 0
+  _useDeceleration: 0
 --- !u!1001 &1189336968208551244
 PrefabInstance:
   m_ObjectHideFlags: 0

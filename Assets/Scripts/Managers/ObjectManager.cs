@@ -146,32 +146,22 @@ public class ObjectManager : NetworkBehaviour
         if (progressTracker == null) progressTracker = new();
 
         ProgressTracker spawnObjectsTracker = new ProgressTracker();
-        ProgressTracker processObjectStatesTracker = new ProgressTracker();
-        progressTracker.TrackSubprocesses(spawnObjectsTracker, processObjectStatesTracker);
+        ProgressTracker processTransformStatesTracker = new ProgressTracker();
+        progressTracker.TrackSubprocesses(spawnObjectsTracker, processTransformStatesTracker);
 
-        List<(BaseObject obj, ObjectState data)> objectStatesToProcess = new();
-        List<(BaseObject obj, ObjectID id)> objectPositionsToProcess = new();
+        List<(BaseObject obj, TransformState transformState)> objectTransformStatesToProcess = new();
 
         await spawnObjectsTracker.AwaitableTrackedForLoop(list, (i, objectId) =>
         {
             string id = RegistryManager.IndexToId[objectId.prefabIndex];
             BaseObject newInstance = GetInstance(new SpawnObjectArgs(id), objectId.uid);
-            if (objectId.objectState != null) objectStatesToProcess.Add((newInstance, objectId.objectState));
-            objectPositionsToProcess.Add((newInstance, objectId));
+            objectTransformStatesToProcess.Add((newInstance, objectId.transformState));
         });
 
-        await processObjectStatesTracker.AwaitableTrackedForLoop(objectStatesToProcess, (i, pair) =>
+        await processTransformStatesTracker.AwaitableTrackedForLoop(objectTransformStatesToProcess, (i, pair) =>
         {
-            pair.obj.SetObjectState(pair.data, significantOnly: false);
+            pair.obj.transform.ApplyTransformState(pair.transformState);
         });
-    }
-
-    [ServerRpc]
-    public static Task<ObjectState> GetObjectState_Server(ushort uid, bool significantOnly = true)
-    {
-        if (!TryGetObject(uid, out BaseObject obj)) return null;
-
-        return Task.FromResult(obj.GetObjectState(significantOnly));
     }
 
     [ObserversRpc(requireServer: true)]

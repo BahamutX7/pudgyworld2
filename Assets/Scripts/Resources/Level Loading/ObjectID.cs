@@ -6,20 +6,20 @@ public struct ObjectID : IEquatable<ObjectID>, IPackedAuto
 {
     public readonly ushort prefabIndex;
     public readonly ushort uid;
-    public readonly ObjectState objectState;
+    public readonly TransformState transformState;
 
     public ObjectID(BaseObject obj)
     {
         prefabIndex = RegistryManager.IdToIndex[obj.Data.PrefabID];
         uid = obj.UID;
-        objectState = obj.GetObjectState(significantOnly: false);
+        transformState = new TransformState(obj.transform);
     }
 
     public bool Equals(ObjectID other)
     {
         return prefabIndex == other.prefabIndex &&
             uid == other.uid &&
-            objectState == other.objectState;
+            transformState.Equals(other.transformState);
     }
 
     public static bool operator ==(ObjectID left, ObjectID right) => left.Equals(right);

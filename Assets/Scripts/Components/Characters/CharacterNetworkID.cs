@@ -6,8 +6,8 @@ public class CharacterNetworkID : ObjectNetworkID
     {
         get
         {
-            if (!localPlayer.HasValue) return isServer;
-            if (!owner.HasValue) return isServer;
+            if (!localPlayer.HasValue) return false;
+            if (!owner.HasValue) return false;
             return localPlayer.Value == owner.Value;
         }
     }

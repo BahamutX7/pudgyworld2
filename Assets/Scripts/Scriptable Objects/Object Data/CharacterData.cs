@@ -15,6 +15,7 @@ public class CharacterData : ObjectData
     [SerializeField, Range(0.01f, 1f)] private float _elasticity = 1f;
     [SerializeField] private float _gravity = -9.81f;
 
+    [SerializeField] private float _jumpInitialVelocity = 3f;
     [SerializeField] private float _knockbackRecoveryDuration = 1f;
 
     public MovementProfile GroundedMovementProfile => _groundedMovementProfile;
@@ -23,5 +24,6 @@ public class CharacterData : ObjectData
     public float Mass => _mass;
     public float Elasticity => _elasticity;
     public float Gravity => _gravity;
+    public float JumpInitialVelocity => _jumpInitialVelocity;
     public float KnockbackRecoveryDuration => _knockbackRecoveryDuration;
 }
