@@ -2,10 +2,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SlideMovementState : BaseMovementState
+public class SlideMovementState : GroundedMovementState
 {
-    [SerializeField] private float _defaultDuration = 0.25f;
-
     protected override float MovementSpeed => movementStateMachine?.CharacterData?.SlideMovementProfile?.MovementSpeed ?? base.MovementSpeed;
     protected override float Acceleration => movementStateMachine?.CharacterData?.SlideMovementProfile?.Acceleration ?? base.Acceleration;
     protected override float Deceleration => movementStateMachine?.CharacterData?.SlideMovementProfile?.Deceleration ?? base.Deceleration;

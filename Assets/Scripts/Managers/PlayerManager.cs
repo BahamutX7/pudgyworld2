@@ -74,6 +74,9 @@ public class PlayerManager : NetworkBehaviour
         _playerList.Add(player);
         _seenPlayers.Add(player);
 
+        if (!isServer) return;
+        if (!localPlayer.HasValue || localPlayer == player) return; // skip check during server initialization
+
         CheckSpawnedCharacters();
     }
 
@@ -89,6 +92,6 @@ public class PlayerManager : NetworkBehaviour
 
     private void HandleLoadingComplete()
     {
-        CheckSpawnedCharacters();
+        //CheckSpawnedCharacters();
     }
 }

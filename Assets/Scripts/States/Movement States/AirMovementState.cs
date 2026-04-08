@@ -12,6 +12,7 @@ public class AirMovementState : BaseMovementState
     protected override float Acceleration => movementStateMachine?.CharacterData?.AirMovementProfile?.Acceleration ?? base.Acceleration;
     protected override float Deceleration => movementStateMachine?.CharacterData?.AirMovementProfile?.Deceleration ?? base.Deceleration;
 
+    private float _maxAirSpeed;
     private SlideContext _slideContext = null;
 
     public override void Entering()
@@ -26,6 +27,7 @@ public class AirMovementState : BaseMovementState
             movementStateMachine.Rigidbody.useGravity = true;
         }
 
+        _maxAirSpeed = movementStateMachine.CurrentSpeed;
         _slideContext = null;
     }
 
@@ -50,6 +52,8 @@ public class AirMovementState : BaseMovementState
         movementStateMachine.QueueExternalVelocity(_slideContext.slideDirection * _slideAcceleration * Time.fixedDeltaTime);
     }
 
+    public override float GetUpdatedSpeed(float currentSpeed, Vector2 inputDirection) => _maxAirSpeed;
+
     public override Vector3 GetUpdatedVelocity(float currentSpeed, Vector2 inputDirection, Vector3 currentVelocity)
     {
         var velocity = currentVelocity;
@@ -67,7 +71,7 @@ public class AirMovementState : BaseMovementState
     {
         if (!CanMove) return Vector3.zero;
 
-        return new Vector3(inputDirection.x * MovementSpeed, 0f, inputDirection.y * MovementSpeed);
+        return new Vector3(inputDirection.x * _maxAirSpeed, 0f, inputDirection.y * _maxAirSpeed);
     }
 
     public override void ApplyVelocity(Vector3 velocity)

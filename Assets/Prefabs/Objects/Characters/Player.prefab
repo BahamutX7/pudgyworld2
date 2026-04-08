@@ -297,7 +297,7 @@ MonoBehaviour:
   _invertedPathToNearestParent: 
   _directChildren: []
   _positionDifferenceThreshold: 3
-  _eulerAngleDifferenceThreshold: 30
+  _eulerAngleDifferenceThreshold: 180
   _scaleDifferenceThreshold: 1
   _velocityDifferenceThreshold: 10
 --- !u!114 &7946562712945352868

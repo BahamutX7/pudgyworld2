@@ -95,18 +95,41 @@ public class PlayerMovementSyncer : NetworkBehaviour
 
     private void UnregisterInputEvents()
     {
-        if (_inputContextSyncer != null) _inputContextSyncer.onChanged -= HandleInputContextSyncerChanged_Server;
+        if (isServer)
+        {
+            if (_inputContextSyncer != null) _inputContextSyncer.onChanged -= HandleInputContextSyncerChanged_Server;
+        }
+        else
+        {
+            if (_inputContextSyncer != null) NetworkManager.main.tickModule.onReliableTick -= OnTick;
 
-        // only clients compare the validated MovementContext
-        if (_validatedMovementContext != null && !isServer) _validatedMovementContext.onChanged -= ProcessValidatedMovementContext;
+            // only clients compare the validated MovementContext
+            if (_validatedMovementContext != null) _validatedMovementContext.onChanged -= ProcessValidatedMovementContext;
+        }
     }
 
     private void RegisterInputEvents()
     {
-        if (_inputContextSyncer != null) _inputContextSyncer.onChanged += HandleInputContextSyncerChanged_Server;
+        if (isServer)
+        {
+            if (_inputContextSyncer != null) _inputContextSyncer.onChanged += HandleInputContextSyncerChanged_Server;
+        }
+        else
+        {
+            if (_inputContextSyncer != null) NetworkManager.main.tickModule.onReliableTick += OnTick;
 
-        // only clients compare the validated MovementContext
-        if (_validatedMovementContext != null && !isServer) _validatedMovementContext.onChanged += ProcessValidatedMovementContext;
+            // only clients compare the validated MovementContext
+            if (_validatedMovementContext != null) _validatedMovementContext.onChanged += ProcessValidatedMovementContext;
+        }
+    }
+
+    private void OnTick()
+    {
+        _localInputContext.SetTick(NetworkManager.main.tickModule.syncedTick);
+        _inputContextSyncer.value = _localInputContext;
+        _inputContextSyncer.SetDirty();
+
+        GenerateMovementContext(_localInputContext.tick);
     }
 
     private void HandleMoveDirectionChanged(Vector2 direction)
@@ -116,17 +139,18 @@ public class PlayerMovementSyncer : NetworkBehaviour
         _player.MovementStateMachine?.SetInputDirection(direction);
 
         _localInputContext.SetInputDirection(direction);
-        PushInputContext();
     }
 
     private void HandleJumpChanged(bool pressed)
     {
         if (_localInputContext.jumpPressed == pressed) return;
 
+        // don't allow jump if not grounded
+        if (pressed && !_player.MovementStateMachine.IsGrounded) return;
+
         _player.MovementStateMachine?.SetJump(pressed);
 
         _localInputContext.SetJumpPressed(pressed);
-        PushInputContext();
     }
 
     private void HandleSlideChanged(bool pressed)
@@ -136,16 +160,6 @@ public class PlayerMovementSyncer : NetworkBehaviour
         _player.MovementStateMachine?.SetSlide(pressed);
 
         _localInputContext.SetSlidePressed(pressed);
-        PushInputContext();
-    }
-
-    private void PushInputContext()
-    {
-        _localInputContext.SetTick(NetworkManager.main.tickModule.syncedTick);
-        _inputContextSyncer.value = _localInputContext;
-        _inputContextSyncer.SetDirty();
-
-        GenerateMovementContext(_localInputContext.tick);
     }
 
     private void HandleInputContextSyncerChanged_Server(InputContext newInputContext)
@@ -160,7 +174,8 @@ public class PlayerMovementSyncer : NetworkBehaviour
         _player.MovementStateMachine?.SetJump(newInputContext.jumpPressed);
         _player.MovementStateMachine?.SetSlide(newInputContext.slidePressed);
 
-        GenerateMovementContext(newInputContext.tick);
+        GenerateMovementContext(NetworkManager.main.tickModule.syncedTick);
+        //GenerateMovementContext(newInputContext.tick);
     }
 
     private void GenerateMovementContext(uint tick)
@@ -191,34 +206,50 @@ public class PlayerMovementSyncer : NetworkBehaviour
     private void ProcessValidatedMovementContext(MovementContext validatedContext)
     {
         if (!_predictedMovementContexts.TryGetValue(validatedContext.tick, out var predictedContext)) return;
+
+        bool shouldClearPredictions = false;
+
+        if (DifferenceExceedsThreshold(c => c.transformState.position, _positionDifferenceThreshold))
+        {
+            // perform position correction
+            _player.transform.position = validatedContext.transformState.position; // TEMP teleport
+            Debug.LogWarning($"(PlayerMovementSyncer) Corrected Position with Validated Position {validatedContext.transformState.position}");
+
+            shouldClearPredictions = true;
+        }
         
-        if (!DifferenceExceedsThreshold(c => c.transformState.position, _positionDifferenceThreshold) &&
-            !DifferenceExceedsThreshold(c => c.transformState.eulerAngles, _eulerAngleDifferenceThreshold) &&
-            !DifferenceExceedsThreshold(c => c.transformState.scale, _scaleDifferenceThreshold) &&
-            !DifferenceExceedsThreshold(c => c.currentVelocity, _velocityDifferenceThreshold))
-            return;
+        if (DifferenceExceedsThreshold(c => c.transformState.eulerAngles, _eulerAngleDifferenceThreshold))
+        {
+            // perform euler angle correction
+            _player.transform.eulerAngles = validatedContext.transformState.eulerAngles; // TEMP teleport
+            Debug.LogWarning($"(PlayerMovementSyncer) Corrected Euler Angles with Validated Euler Angles {validatedContext.transformState.eulerAngles}");
 
-        // perform position correction
-        _player.transform.position = validatedContext.transformState.position; // TEMP teleport
-        Debug.LogWarning($"(PlayerMovementSyncer) Corrected Position with Validated Position {validatedContext.transformState.position}");
+            shouldClearPredictions = true;
+        }
+        
+        if (DifferenceExceedsThreshold(c => c.transformState.scale, _scaleDifferenceThreshold))
+        {
+            // perform scale correction
+            _player.transform.localScale = validatedContext.transformState.scale; // TEMP teleport
+            Debug.LogWarning($"(PlayerMovementSyncer) Corrected Scale with Validated Scale {validatedContext.transformState.scale}");
 
-        // perform euler angle correction
-        _player.transform.eulerAngles = validatedContext.transformState.eulerAngles; // TEMP teleport
-        Debug.LogWarning($"(PlayerMovementSyncer) Corrected Euler Angles with Validated Euler Angles {validatedContext.transformState.eulerAngles}");
-
-        // perform scale correction
-        _player.transform.localScale = validatedContext.transformState.scale; // TEMP teleport
-        Debug.LogWarning($"(PlayerMovementSyncer) Corrected Scale with Validated Scale {validatedContext.transformState.scale}");
-
-        if (_player.MovementStateMachine != null)
+            shouldClearPredictions = true;
+        }
+        
+        if (DifferenceExceedsThreshold(c => c.currentVelocity, _velocityDifferenceThreshold))
         {
             // perform velocity correction
-            _player.MovementStateMachine.OverrideVelocity(validatedContext.currentVelocity); // TEMP teleport
+            _player.MovementStateMachine?.OverrideVelocity(validatedContext.currentVelocity); // TEMP teleport
             Debug.LogWarning($"(PlayerMovementSyncer) Corrected Velocity with Validated Velocity {validatedContext.currentVelocity}");
-        }
 
-        // clear predictions to restart from the corrected context
-        _predictedMovementContexts.Clear();
+            shouldClearPredictions = true;
+        }
+        
+        if (shouldClearPredictions)
+        {
+            // clear predictions to restart from the corrected context
+            _predictedMovementContexts.Clear();
+        }
 
         bool DifferenceExceedsThreshold(Func<MovementContext, Vector3> vector3ToCompare, float threshold)
         {

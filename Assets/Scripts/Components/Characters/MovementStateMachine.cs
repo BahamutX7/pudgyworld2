@@ -29,8 +29,10 @@ public class MovementStateMachine : StateMachine
     public LockedMovementState LockedState { get; private set; }
     public SlideMovementState SlideState { get; private set; }
 
+    public float CurrentSpeed => _currentSpeed;
     public Vector3 CurrentVelocity => _currentVelocity;
     public Vector2 CurrentHorizontalVelocity => new Vector2(CurrentVelocity.x, CurrentVelocity.z);
+    public bool IsGrounded => _baseMovementState is GroundedMovementState;
 
     protected bool _active = true;
     
@@ -49,7 +51,7 @@ public class MovementStateMachine : StateMachine
     {
         if (!jump) return;
         if (_baseMovementState == null) return;
-        if (_baseMovementState is not GroundedMovementState) return;
+        if (!IsGrounded) return;
 
         QueueExternalVelocity(CharacterData.JumpInitialVelocity * Vector3.up);
     }
@@ -58,7 +60,7 @@ public class MovementStateMachine : StateMachine
     {
         if (SlideState == null) return;
         if (_baseMovementState == null) return;
-        if (_baseMovementState is not GroundedMovementState) return;
+        if (!IsGrounded) return;
 
         ChangeState(slide ? SlideState : GroundedState);
     }
@@ -121,7 +123,7 @@ public class MovementStateMachine : StateMachine
         // find needed movement states in registry
         foreach (var state in StateRegistry.Values)
         {
-            if (state is GroundedMovementState groundedState) { GroundedState = groundedState; continue; }
+            if (state is GroundedMovementState groundedState && state is not SlideMovementState) { GroundedState = groundedState; continue; }
             if (state is AirMovementState airState) { AirState = airState; continue; }
             if (state is LockedMovementState lockedState) { LockedState = lockedState; continue; }
             if (state is SlideMovementState dashState) { SlideState = dashState; continue; }

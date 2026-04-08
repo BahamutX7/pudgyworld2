@@ -33,7 +33,6 @@ public abstract class BaseObject : MonoBehaviour
     public Collider Collider { get; private set; }
 
     private ushort _id = 0;
-    private byte _nextModuleId = 0;
 
     private bool _executedOnSpawned = false;
 
