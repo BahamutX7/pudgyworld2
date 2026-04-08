@@ -33,6 +33,11 @@ public class PlayerMovementSyncer : NetworkBehaviour
         {
             _inputContextSyncer = null;
             _validatedMovementContext = null;
+
+            if (TryGetComponent(out MovementStateMachine movementStateMachine))
+            {
+                movementStateMachine.enabled = false;
+            }
             return;
         }
         
@@ -90,18 +95,18 @@ public class PlayerMovementSyncer : NetworkBehaviour
 
     private void UnregisterInputEvents()
     {
-        _inputContextSyncer.onChanged -= HandleInputContextSyncerChanged_Server;
+        if (_inputContextSyncer != null) _inputContextSyncer.onChanged -= HandleInputContextSyncerChanged_Server;
 
         // only clients compare the validated MovementContext
-        if (!isServer) _validatedMovementContext.onChanged -= ProcessValidatedMovementContext;
+        if (_validatedMovementContext != null && !isServer) _validatedMovementContext.onChanged -= ProcessValidatedMovementContext;
     }
 
     private void RegisterInputEvents()
     {
-        _inputContextSyncer.onChanged += HandleInputContextSyncerChanged_Server;
+        if (_inputContextSyncer != null) _inputContextSyncer.onChanged += HandleInputContextSyncerChanged_Server;
 
         // only clients compare the validated MovementContext
-        if (!isServer) _validatedMovementContext.onChanged += ProcessValidatedMovementContext;
+        if (_validatedMovementContext != null && !isServer) _validatedMovementContext.onChanged += ProcessValidatedMovementContext;
     }
 
     private void HandleMoveDirectionChanged(Vector2 direction)
