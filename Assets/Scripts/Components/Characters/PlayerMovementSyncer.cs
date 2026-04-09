@@ -24,6 +24,14 @@ public class PlayerMovementSyncer : NetworkBehaviour
     private InputContext _localInputContext = new();
     private Dictionary<uint, MovementContext> _predictedMovementContexts;
 
+    private PlayerCamera _playerCamera;
+    private Vector2 _inputDirection;
+
+    public void AssignCamera(PlayerCamera playerCamera)
+    {
+        _playerCamera = playerCamera;
+    }
+
     protected override void OnSpawned()
     {
         base.OnSpawned();
@@ -45,12 +53,13 @@ public class PlayerMovementSyncer : NetworkBehaviour
         if (!isServer)
         {
             _predictedMovementContexts = new Dictionary<uint, MovementContext>();
-            _player.PlayerInputIndexChanged += HandlePlayerInputIndexChanged;
 
             if (TryGetComponent(out NetworkTransform networkTransform))
             {
                 networkTransform.enabled = false;
             }
+
+            RegisterClientInputHandlers();
         }
 
         RegisterInputEvents();
@@ -60,7 +69,7 @@ public class PlayerMovementSyncer : NetworkBehaviour
     {
         base.OnDespawned();
 
-        if (!isServer) UnregisterClientInputHandlers(_player.PlayerInputIndex);
+        if (!isServer) UnregisterClientInputHandlers();
         UnregisterInputEvents();
     }
 
@@ -69,28 +78,47 @@ public class PlayerMovementSyncer : NetworkBehaviour
         _player = GetComponent<Player>();
     }
 
-    private void HandlePlayerInputIndexChanged(int old, int current)
+    private void FixedUpdate()
     {
-        UnregisterClientInputHandlers(old);
-        RegisterClientInputHandlers(current);
+        if (_playerCamera == null) return;
+
+        Vector3 camForward = _playerCamera.PlanarForward;
+        Vector3 camRight = _playerCamera.PlanarRight;
+
+        Vector3 moveDirection = camForward * _inputDirection.y + camRight * _inputDirection.x;
+
+        if (moveDirection.sqrMagnitude > 1f)
+        {
+            moveDirection.Normalize();
+        }
+
+        Vector2 moveDirectionVector2 = new Vector2(moveDirection.x, moveDirection.z);
+
+        _player.MovementStateMachine?.SetMovementDirection(moveDirectionVector2);
+        _localInputContext.SetMovementDirection(moveDirectionVector2);
     }
 
-    private void UnregisterClientInputHandlers(int index)
+    private void OnTick()
     {
-        if (index < 0 || index >= EventManager.InputEvents.PlayerInputEvents.Count) return;
+        _localInputContext.SetTick(NetworkManager.main.tickModule.syncedTick);
+        _inputContextSyncer.value = _localInputContext;
+        _inputContextSyncer.SetDirty();
 
-        EventManager.InputEvents.PlayerInputEvents[index].Move -= HandleMoveDirectionChanged;
-        EventManager.InputEvents.PlayerInputEvents[index].JumpPressed -= HandleJumpChanged;
-        EventManager.InputEvents.PlayerInputEvents[index].SlidePressed -= HandleSlideChanged;
+        GenerateMovementContext(_localInputContext.tick);
     }
 
-    private void RegisterClientInputHandlers(int index)
+    private void UnregisterClientInputHandlers()
     {
-        if (index < 0 || index >= EventManager.InputEvents.PlayerInputEvents.Count) return;
+        EventManager.InputEvents.Move -= HandleInputDirectionChanged;
+        EventManager.InputEvents.JumpPressed -= HandleJumpChanged;
+        EventManager.InputEvents.SlidePressed -= HandleSlideChanged;
+    }
 
-        EventManager.InputEvents.PlayerInputEvents[index].Move += HandleMoveDirectionChanged;
-        EventManager.InputEvents.PlayerInputEvents[index].JumpPressed += HandleJumpChanged;
-        EventManager.InputEvents.PlayerInputEvents[index].SlidePressed += HandleSlideChanged;
+    private void RegisterClientInputHandlers()
+    {
+        EventManager.InputEvents.Move += HandleInputDirectionChanged;
+        EventManager.InputEvents.JumpPressed += HandleJumpChanged;
+        EventManager.InputEvents.SlidePressed += HandleSlideChanged;
     }
 
     private void UnregisterInputEvents()
@@ -123,28 +151,13 @@ public class PlayerMovementSyncer : NetworkBehaviour
         }
     }
 
-    private void OnTick()
+    private void HandleInputDirectionChanged(Vector2 inputDirection)
     {
-        _localInputContext.SetTick(NetworkManager.main.tickModule.syncedTick);
-        _inputContextSyncer.value = _localInputContext;
-        _inputContextSyncer.SetDirty();
-
-        GenerateMovementContext(_localInputContext.tick);
-    }
-
-    private void HandleMoveDirectionChanged(Vector2 direction)
-    {
-        if (_localInputContext.inputDirection == direction) return;
-        
-        _player.MovementStateMachine?.SetInputDirection(direction);
-
-        _localInputContext.SetInputDirection(direction);
+        _inputDirection = inputDirection;
     }
 
     private void HandleJumpChanged(bool pressed)
     {
-        if (_localInputContext.jumpPressed == pressed) return;
-
         // don't allow jump if not grounded
         if (pressed && !_player.MovementStateMachine.IsGrounded) return;
 
@@ -155,8 +168,6 @@ public class PlayerMovementSyncer : NetworkBehaviour
 
     private void HandleSlideChanged(bool pressed)
     {
-        if (_localInputContext.slidePressed == pressed) return;
-
         _player.MovementStateMachine?.SetSlide(pressed);
 
         _localInputContext.SetSlidePressed(pressed);
@@ -170,12 +181,11 @@ public class PlayerMovementSyncer : NetworkBehaviour
             return;
         }
         
-        _player.MovementStateMachine?.SetInputDirection(newInputContext.inputDirection);
+        _player.MovementStateMachine?.SetMovementDirection(newInputContext.moveDirection);
         _player.MovementStateMachine?.SetJump(newInputContext.jumpPressed);
         _player.MovementStateMachine?.SetSlide(newInputContext.slidePressed);
 
         GenerateMovementContext(NetworkManager.main.tickModule.syncedTick);
-        //GenerateMovementContext(newInputContext.tick);
     }
 
     private void GenerateMovementContext(uint tick)
@@ -260,14 +270,14 @@ public class PlayerMovementSyncer : NetworkBehaviour
     private struct InputContext : IPackedAuto, IEquatable<InputContext>
     {
         public uint tick;
-        public Vector2 inputDirection;
+        public Vector2 moveDirection;
         public bool jumpPressed;
         public bool slidePressed;
 
         public bool Equals(InputContext other)
         {
             if (tick != other.tick) return false;
-            if (inputDirection != other.inputDirection) return false;
+            if (moveDirection != other.moveDirection) return false;
             if (jumpPressed != other.jumpPressed) return false;
             if (slidePressed != other.slidePressed) return false;
 
@@ -275,13 +285,13 @@ public class PlayerMovementSyncer : NetworkBehaviour
         }
 
         public void SetTick(uint tick) => this.tick = tick;
-        public void SetInputDirection(Vector2 inputDirection) => this.inputDirection = inputDirection;
+        public void SetMovementDirection(Vector2 moveDirection) => this.moveDirection = moveDirection;
         public void SetJumpPressed(bool jumpPressed) => this.jumpPressed = jumpPressed;
         public void SetSlidePressed(bool slidePressed) => this.slidePressed = slidePressed;
 
         public override string ToString() => $"-----------INPUT CONTEXT-----------" +
             $"\nTick: {tick}" +
-            $"\nInput Direction: {inputDirection}" +
+            $"\nInput Direction: {moveDirection}" +
             $"\nJump Pressed: {jumpPressed}" +
             $"\nSlide Pressed: {slidePressed}";
     }

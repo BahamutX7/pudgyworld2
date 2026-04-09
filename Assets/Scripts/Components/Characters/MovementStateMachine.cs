@@ -41,7 +41,7 @@ public class MovementStateMachine : StateMachine
     private List<Vector3> _queuedExternalVelocities = new();
     private HashSet<Collider> _processedColliders = new();
 
-    public void SetInputDirection(Vector2 direction)
+    public void SetMovementDirection(Vector2 direction)
     {
         _inputDirection = direction;
         if (_inputDirection != Vector2.zero) _lastNonZeroInputDirection = _inputDirection;

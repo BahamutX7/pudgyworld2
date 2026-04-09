@@ -1,9 +1,62 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class InputEvents : MonoBehaviour
 {
-    [SerializeField] private List<PlayerInputEvents> playerInputEvents = new List<PlayerInputEvents>();
+    public event Action<Vector2> Move = delegate { };
+    public event Action<Vector2> Look = delegate { };
+    public event Action<bool> SlidePressed = delegate { };
+    public event Action<bool> JumpPressed = delegate { };
+    public event Action<bool> RotateCameraPressed = delegate { };
 
-    public IReadOnlyList<PlayerInputEvents> PlayerInputEvents => playerInputEvents;
+    public void OnMove(InputAction.CallbackContext context)
+    {
+        Move?.Invoke(context.ReadValue<Vector2>());
+    }
+
+    public void OnLook(InputAction.CallbackContext context)
+    {
+        Look?.Invoke(context.ReadValue<Vector2>());
+    }
+
+    public void OnSlide(InputAction.CallbackContext context)
+    {
+        switch (context.phase)
+        {
+            case InputActionPhase.Performed:
+                SlidePressed?.Invoke(true);
+                break;
+            case InputActionPhase.Canceled:
+                SlidePressed?.Invoke(false);
+                break;
+        }
+    }
+
+    public void OnJump(InputAction.CallbackContext context)
+    {
+        switch (context.phase)
+        {
+            case InputActionPhase.Performed:
+                JumpPressed?.Invoke(true);
+                break;
+            case InputActionPhase.Canceled:
+                JumpPressed?.Invoke(false);
+                break;
+        }
+    }
+
+    public void OnRotateCamera(InputAction.CallbackContext context)
+    {
+        switch (context.phase)
+        {
+            case InputActionPhase.Performed:
+                RotateCameraPressed?.Invoke(true);
+                break;
+            case InputActionPhase.Canceled:
+                RotateCameraPressed?.Invoke(false);
+                break;
+        }
+    }
 }

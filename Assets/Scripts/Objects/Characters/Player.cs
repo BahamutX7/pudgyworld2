@@ -3,50 +3,34 @@ using UnityEngine;
 
 public class Player : BaseCharacter
 {
+    [SerializeField] private Transform _cameraReferencePoint;
+
     [Header("Runtime")]
     [SerializeField] private int _playerInputIndex = 0;
 
-    public int PlayerInputIndex
-    {
-        get => _playerInputIndex;
-        set
-        {
-            if (value < 0) return;
-            if (value == _playerInputIndex) return;
-            PlayerInputIndexChanged?.Invoke(_playerInputIndex, value); // invoke before setting to pass before and after
-            _playerInputIndex = value;
-        }
-    }
-
-    public event Action<int, int> PlayerInputIndexChanged = delegate { };
+    public Transform CameraReferencePoint => _cameraReferencePoint;
+    public PlayerMovementSyncer MovementSyncer { get; private set; }
 
     public override void Initialize()
     {
         base.Initialize();
 
-        var oldPlayerInputIndex = PlayerInputIndex;
-        InputManager.Instance.RegisterPlayer(this);
-        PlayerInputIndexChanged?.Invoke(oldPlayerInputIndex, _playerInputIndex);
+        MovementSyncer = GetComponent<PlayerMovementSyncer>();
+
+        RegisterEventHandlers();
+
+        if (OwnerIsLocalPlayer) EventManager.ClientEvents.OnLocalPlayerSpawned(this);
     }
 
-    protected override void Awake()
+    public override void Release()
     {
-        base.Awake();
+        base.Release();
 
-        PlayerInputIndexChanged += HandlePlayerInputIndexChanged;
+        UnregisterEventHandlers();
     }
 
-    private void HandlePlayerInputIndexChanged(int oldIndex, int newIndex)
+    private void UnregisterInputEventHandlers()
     {
-        UnregisterInputEventHandlers(oldIndex);
-        if (OwnerIsLocalPlayer) RegisterInputEventHandlers(newIndex);
-    }
-
-    private void UnregisterInputEventHandlers(int index)
-    {
-        if (index >= EventManager.InputEvents.PlayerInputEvents.Count) return;
-
-        var playerInput = EventManager.InputEvents.PlayerInputEvents[index];
         /* UNREGISTER INPUT HANDLERS HERE
         playerInput.PickUpOrPutDown -= HandlePickUpOrPutDownPerformed;
         playerInput.Interact -= HandleInteractPerformed;
@@ -58,11 +42,8 @@ public class Player : BaseCharacter
         */
     }
 
-    private void RegisterInputEventHandlers(int index)
+    private void RegisterInputEventHandlers()
     {
-        if (index >= EventManager.InputEvents.PlayerInputEvents.Count) return;
-
-        var playerInput = EventManager.InputEvents.PlayerInputEvents[index];
         /* REGISTER INPUT HANDLERS HERE
         playerInput.PickUpOrPutDown += HandlePickUpOrPutDownPerformed;
         playerInput.Interact += HandleInteractPerformed;

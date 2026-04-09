@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &405923454444081524
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5286061805304600490}
+  m_Layer: 0
+  m_Name: CameraReferencePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5286061805304600490
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 405923454444081524}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5803808165776941512}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &677908186716356317
 GameObject:
   m_ObjectHideFlags: 0
@@ -145,7 +176,6 @@ MonoBehaviour:
   _canFall: 0
   _useGravity: 0
   _useDeceleration: 0
-  _defaultDuration: 0.25
 --- !u!1 &3631461975902126125
 GameObject:
   m_ObjectHideFlags: 0
@@ -221,6 +251,7 @@ Transform:
   m_Children:
   - {fileID: 1660674697281596071}
   - {fileID: 2580651586770406165}
+  - {fileID: 5286061805304600490}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3630582763522380975
@@ -274,6 +305,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   _characterData: {fileID: 11400000, guid: 878d6b9e0eb95e547b2ff96eb1d78fe4, type: 2}
   _handTransform: {fileID: 4818525491443316410}
+  _cameraReferencePoint: {fileID: 5286061805304600490}
   _playerInputIndex: 0
 --- !u!114 &2976553348407523672
 MonoBehaviour:
