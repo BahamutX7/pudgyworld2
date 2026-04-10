@@ -1,11 +1,13 @@
 using BlueMuffinGames.Extensions;
 using PurrNet;
 using PurrNet.Prediction;
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Player), typeof(PredictedRigidbody))]
 public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMovement.State>
 {
+    [Header("Movement")]
     [SerializeField] private float _rotationSpeed = 270f;
     [SerializeField] private float _walkSpeed = 5f;
     [SerializeField] private float _slideSpeed = 7.5f;
@@ -17,6 +19,9 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     [SerializeField] private float _raycastRange = 0.05f;
     [SerializeField] private float _startingHeight = 0.01f;
     [SerializeField] private LayerMask _raycastLayerMask;
+
+    public event Action Jumped = delegate { };
+    public event Action Landed = delegate { };
 
     private Player _player;
     private PredictedRigidbody _rb;
@@ -36,25 +41,41 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     protected override void Simulate(Input input, ref State state, float delta)
     {
         if (!input.cameraForward.HasValue || !input.cameraRight.HasValue) return;
+
+        var isGrounded = IsGrounded(state.currentPosition);
+        var moveSpeed = isGrounded 
+            ? input.slidePressed ? _slideSpeed : _walkSpeed
+            : state.moveSpeed;
         
-        var moveSpeed = input.slidePressed ? _slideSpeed : _walkSpeed;
         var targetMoveDirection = GetTargetDirection(input.cameraForward.Value, input.cameraRight.Value, input.inputDirection);
         var targetVelocity = targetMoveDirection * moveSpeed;
 
         if (targetMoveDirection != Vector3.zero) _rb.MoveRotation(Quaternion.RotateTowards(Quaternion.Euler(0f, state.currentYRotation, 0f), Quaternion.LookRotation(targetMoveDirection), _rotationSpeed * delta));
 
         _rb.AddForce(targetVelocity * _acceleration);
-        if (input.jumpRequested) _rb.AddForce(Vector3.up * _jumpForce, ForceMode.Impulse);
+        if (input.jumpRequested && isGrounded)
+        {
+            _rb.AddForce(Vector3.up * _jumpForce, ForceMode.Impulse);
+            Jumped?.Invoke();
+        }
 
         // limit horizontal velocity
         var horizontal = new Vector3(_rb.linearVelocity.x, 0f, _rb.linearVelocity.z);
         _rb.AddForce(-horizontal * _horizontalDamping); // counteract horizontal velocity to prevent sliding
         if (horizontal.magnitude > moveSpeed)
             _rb.linearVelocity = new Vector3(targetVelocity.x, _rb.linearVelocity.y, targetVelocity.z);
+        var clampedHorizontal = new Vector3(_rb.linearVelocity.x, 0f, _rb.linearVelocity.z);
+
+        // invoke events
+        if (!state.isGrounded && isGrounded) Landed?.Invoke();
 
         // update state
+        state.moveSpeed = moveSpeed;
         state.currentYRotation = _rb.transform.eulerAngles.y;
-        state.currentHorizontalVelocity = new Vector3(_rb.linearVelocity.x, 0f, _rb.linearVelocity.z);
+        state.currentHorizontalVelocity = clampedHorizontal;
+        state.currentPosition = _rb.position;
+        state.isGrounded = isGrounded;
+        state.isSliding = isGrounded && input.slidePressed;
 
         // reset jump flag
         _localInputData.jumpRequested = false;
@@ -140,15 +161,6 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
         public bool jumpRequested;
         public bool slidePressed;
 
-        public void CopyValues(Input other)
-        {
-            inputDirection = other.inputDirection;
-            cameraForward = other.cameraForward;
-            cameraRight = other.cameraRight;
-            jumpRequested = other.jumpRequested;
-            slidePressed = other.slidePressed;
-        }
-
         public bool Equals(Input other)
         {
             if (inputDirection != other.inputDirection) return false;
@@ -165,8 +177,12 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 
     public struct State : IPredictedData<State>
     {
+        public float moveSpeed;
         public float currentYRotation;
         public Vector3 currentHorizontalVelocity;
+        public Vector3 currentPosition;
+        public bool isGrounded;
+        public bool isSliding;
 
         public void Dispose() { }
     }
