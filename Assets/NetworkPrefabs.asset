@@ -18,10 +18,6 @@ MonoBehaviour:
   folder: {fileID: 102900000, guid: d9e25b10b0289d643a7ac73bf71a9a6f, type: 3}
   linkedNetworkPrefabs: []
   prefabs:
-  - guid: bf381a79b58c8494d9c52b7fbef7bbec
-    prefab: {fileID: 6503543894633069072, guid: bf381a79b58c8494d9c52b7fbef7bbec, type: 3}
-    pooled: 0
-    warmupCount: 5
   - guid: 709c2044371f6aa4fa168ffd4ce25f62
     prefab: {fileID: 5697033799783070296, guid: 709c2044371f6aa4fa168ffd4ce25f62, type: 3}
     pooled: 0

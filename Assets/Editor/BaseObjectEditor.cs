@@ -12,5 +12,6 @@ public class BaseObjectEditor : Editor
         if (obj == null) return;
 
         GUILayout.Label($"UID: {obj.UID}");
+        GUILayout.Label($"Owner: {obj.Owner}");
     }
 }

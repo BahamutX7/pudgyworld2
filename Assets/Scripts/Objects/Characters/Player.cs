@@ -4,22 +4,22 @@ using UnityEngine;
 public class Player : BaseCharacter
 {
     [SerializeField] private Transform _cameraReferencePoint;
-
-    [Header("Runtime")]
-    [SerializeField] private int _playerInputIndex = 0;
-
+    
     public Transform CameraReferencePoint => _cameraReferencePoint;
-    public PlayerMovementSyncer MovementSyncer { get; private set; }
+    public PlayerMovement Movement { get; private set; }
+    public PlayerCamera PlayerCamera { get; private set; }
 
     public override void Initialize()
     {
         base.Initialize();
 
-        MovementSyncer = GetComponent<PlayerMovementSyncer>();
+        Movement = GetComponent<PlayerMovement>();
 
         RegisterEventHandlers();
 
         if (OwnerIsLocalPlayer) EventManager.ClientEvents.OnLocalPlayerSpawned(this);
+
+        Debug.Log($"(Player) Initialized {this}");
     }
 
     public override void Release()
@@ -27,6 +27,11 @@ public class Player : BaseCharacter
         base.Release();
 
         UnregisterEventHandlers();
+    }
+
+    public void AssignCamera(PlayerCamera playerCamera)
+    {
+        PlayerCamera = playerCamera;
     }
 
     private void UnregisterInputEventHandlers()

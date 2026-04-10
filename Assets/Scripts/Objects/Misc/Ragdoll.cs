@@ -71,7 +71,7 @@ public class Ragdoll : BaseMisc
 
     public Vector3 GetInitialVelocity(BaseCharacter source)
     {
-        return source.MovementStateMachine.CurrentVelocity + source.transform.TransformDirection(Vector3.forward) * _initialHorizontalSpeed + Vector3.up * _initialVerticalSpeed;
+        return source.transform.TransformDirection(Vector3.forward) * _initialHorizontalSpeed + Vector3.up * _initialVerticalSpeed;
     }
 
     public override void Initialize()

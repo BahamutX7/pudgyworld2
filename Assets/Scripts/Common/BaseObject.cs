@@ -1,7 +1,5 @@
+using PurrNet;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public abstract class BaseObject : MonoBehaviour
@@ -18,13 +16,15 @@ public abstract class BaseObject : MonoBehaviour
     }
 
     public ObjectID ObjectID => new ObjectID(this);
+    public PlayerID? Owner { get; private set; }
 
     public Vector3 Position
     {
         get => transform.position;
         set => transform.position = value;
     }
-    
+
+    public event Action Initialized = delegate { };
     public bool IsInitialized { get; private set; } = false;
 
     public event Action Updated = delegate { };
@@ -47,6 +47,7 @@ public abstract class BaseObject : MonoBehaviour
 
         if (EventManager.Instance != null) RegisterEventHandlers();
         IsInitialized = true;
+        Initialized?.Invoke();
     }
 
     public virtual void Release()
@@ -57,6 +58,21 @@ public abstract class BaseObject : MonoBehaviour
         _id = 0; // make sure to reset after unregistering so that ObjectManager can see the original ID
 
         IsInitialized = false;
+    }
+
+    public void QueueOnInitialized(Action action)
+    {
+        if (IsInitialized) action?.Invoke();
+        else Initialized += action;
+    }
+
+    public void GiveOwnership(PlayerID? owner)
+    {
+        Owner = owner;
+        foreach (var component in GetComponents<NetworkBehaviour>())
+        {
+            component.GiveOwnership(owner);
+        }
     }
 
     public void SetDirty() => Updated?.Invoke();
@@ -81,16 +97,17 @@ public abstract class BaseObject : MonoBehaviour
     {
         // ensure this object is registered in ObjectManager
         // this is for objects that have a NetworkBehaviour that cause it to automatically be spawned
-        if (!TryGetComponent(out ObjectNetworkID objectNetworkID)) return;
-
-        if (objectNetworkID.isFullySpawned)
+        if (TryGetComponent(out ObjectNetworkID objectNetworkID))
         {
-            OnSpawned();
-        }
-        else
-        {
-            if (objectNetworkID.isServer) objectNetworkID.QueueOnSpawned(OnSpawned);
-            else objectNetworkID.AwaitSync(OnSpawned);
+            if (objectNetworkID.IsReady)
+            {
+                OnSpawned();
+            }
+            else
+            {
+                if (NetworkManager.main.isServer) objectNetworkID.QueueOnSpawned(OnSpawned);
+                else objectNetworkID.AwaitSync(OnSpawned);
+            }
         }
     }
 
@@ -99,7 +116,7 @@ public abstract class BaseObject : MonoBehaviour
         if (!TryGetComponent(out ObjectNetworkID objectNetworkID)) return;
         
         if (_executedOnSpawned) return;
-        if (objectNetworkID.isServer)
+        if (NetworkManager.main.isServer)
         {
             ObjectManager.EnsureObjectIsRegistered(this, designateUID: true);
             objectNetworkID.UID = UID;

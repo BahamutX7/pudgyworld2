@@ -2,8 +2,7 @@ using BlueMuffinGames.Utility;
 using PurrNet;
 using UnityEngine;
 
-[RequireComponent(typeof(ObservableTransform), typeof(CharacterNetworkID))]
-[RequireComponent(typeof(MovementStateMachine), typeof(ColliderEvents))]
+[RequireComponent(typeof(ObservableTransform), typeof(ColliderEvents))]
 public abstract class BaseCharacter : BaseObject
 {
     [SerializeField] private CharacterData _characterData;
@@ -11,23 +10,16 @@ public abstract class BaseCharacter : BaseObject
     public override ObjectData Data => _characterData;
     public CharacterData CharacterData => _characterData;
 
-    public PlayerID? Owner => CharacterNetworkID.owner;
-
-
-    public MovementStateMachine MovementStateMachine { get; private set; }
     public ObservableTransform ObservableTransform { get; private set; }
     public ColliderEvents ColliderEvents { get; private set; }
     
-    public bool OwnerIsLocalPlayer => CharacterNetworkID.OwnerIsLocalPlayer;
-    public CharacterNetworkID CharacterNetworkID { get; private set; }
-
-    public void GiveOwnership(PlayerID newOwner) => CharacterNetworkID.GiveOwnership(newOwner);
+    public bool OwnerIsLocalPlayer => NetworkManager.main != null &&
+        Owner.HasValue &&
+        NetworkManager.main.localPlayer == Owner;
 
     protected override void Awake()
     {
-        MovementStateMachine = GetComponent<MovementStateMachine>();
         ObservableTransform = GetComponent<ObservableTransform>();
-        CharacterNetworkID = GetComponent<CharacterNetworkID>();
         ColliderEvents = GetComponent<ColliderEvents>();
     }
 

@@ -2,6 +2,7 @@ using BlueMuffinGames.Extensions;
 using BlueMuffinGames.Utility;
 using PurrNet;
 using PurrNet.Packing;
+using PurrNet.Prediction;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -34,7 +35,10 @@ public class ObjectManager : NetworkBehaviour
 
         baseObject = GetInstance(args, owner: owner);
 
-        if (!baseObject.TryGetComponent(out NetworkBehaviour _)) SpawnObject_Clients(baseObject.UID, args);
+        if (!baseObject.TryGetComponent(out NetworkBehaviour _) &&
+            !baseObject.TryGetComponent(out PredictedIdentity _)) 
+            SpawnObject_Clients(baseObject.UID, args, owner);
+
         return true;
     }
 
@@ -70,23 +74,8 @@ public class ObjectManager : NetworkBehaviour
 
         if (fromServer || Instance.isServer)
         {
+            bool isPredicted = obj.gameObject.TryGetComponent(out PredictedIdentity _);
             bool isNetworked = obj.gameObject.TryGetComponent(out NetworkBehaviour _);
-            
-            if (!isNetworked)
-            {
-                // add it to the object pool
-                if (Instance._objectPool.TryGetValue(obj.Data.PrefabID, out var list))
-                {
-                    if (list.Count >= MAX_POOLED_OBJECTS_PER_ID) Destroy(obj.gameObject);
-                    else list.Add(obj);
-                }
-                else Instance._objectPool[obj.Data.PrefabID] = new() { obj };
-                obj.transform.SetParent(Instance._pooledObjectHolder ?? Instance.transform);
-            }
-            else
-            {
-                if (!obj.gameObject.TryGetComponent<ObjectNetworkID>(out _)) Debug.LogWarning($"(ObjectManager) The object {obj} is networked, but doesn't have an ObjectNetworkID. Consider adding one for UID syncing.");
-            }
 
             // update released unique ids
             Instance._releasedIds.Add(obj.UID);
@@ -95,12 +84,36 @@ public class ObjectManager : NetworkBehaviour
             ObjectRegistry.Remove(obj.UID);
             Instance._characterList.Remove(obj);
 
-            // destroy it or release it on observers
-            if (Instance.isServer)
+            if (!isPredicted)
             {
-                if (isNetworked) Destroy(obj.gameObject);
-                ReleaseObject_Clients(obj.UID);
+                if (!isNetworked)
+                {
+                    // add it to the object pool
+                    if (Instance._objectPool.TryGetValue(obj.Data.PrefabID, out var list))
+                    {
+                        if (list.Count >= MAX_POOLED_OBJECTS_PER_ID) Destroy(obj.gameObject);
+                        else list.Add(obj);
+                    }
+                    else Instance._objectPool[obj.Data.PrefabID] = new() { obj };
+                    obj.transform.SetParent(Instance._pooledObjectHolder ?? Instance.transform);
+                }
+                else
+                {
+                    if (!obj.gameObject.TryGetComponent<ObjectNetworkID>(out _)) Debug.LogWarning($"(ObjectManager) The object {obj} is networked, but doesn't have an ObjectNetworkID. Consider adding one for UID syncing.");
+                }
+
+                // destroy it or release it on observers
+                if (Instance.isServer)
+                {
+                    if (isNetworked) Destroy(obj.gameObject);
+                    ReleaseObject_Clients(obj.UID);
+                }
             }
+            else
+            {
+                PredictionManagerReferencer.Instance.hierarchy.Delete(obj.gameObject);
+            }
+            
         }
     }
 
@@ -165,16 +178,46 @@ public class ObjectManager : NetworkBehaviour
     }
 
     [ObserversRpc(requireServer: true)]
-    private static void SpawnObject_Clients(ushort uid, SpawnObjectArgs args)
+    private static void SpawnObject_Clients(ushort uid, SpawnObjectArgs args, PlayerID? owner = null)
     {
         if (Instance.isServer) return;
         if (ObjectRegistry.ContainsKey(uid)) { Debug.LogError("(ObjectManager) Object Registry is trying to register an already taken ID."); return; }
 
-        BaseObject baseObject = GetInstance(args, uid);
+        BaseObject baseObject = GetInstance(args, uid, owner);
 
         // ensure unique ids are updated
         if (uid >= Instance._smallestFreeId) Instance._smallestFreeId = (ushort)(uid + 1);
         Instance._releasedIds.Remove(uid);
+    }
+
+    [ObserversRpc(requireServer: true)]
+    private static void RegisterPrediction_Clients(PredictedObjectID predictedObjectID, ushort uid, PlayerID? owner = null)
+    {
+        if (Instance.isServer) return;
+        if (ObjectRegistry.ContainsKey(uid)) return;
+
+        if (!PredictionManagerReferencer.Instance.isFullySpawned)
+        {
+            PredictionManagerReferencer.Instance.QueueOnSpawned(Register);
+        }
+        else Register();
+
+        void Register()
+        {
+            if (!predictedObjectID.TryGetGameObject(PredictionManagerReferencer.Instance, out GameObject gameObject))
+            {
+                Debug.LogError($"(ObjectManager) Failed to register prediction {predictedObjectID} to UID {uid}");
+                return;
+            }
+
+            if (gameObject.TryGetComponent(out BaseObject baseObject))
+            {
+                baseObject.UID = uid;
+                baseObject.GiveOwnership(owner);
+                EnsureObjectIsRegistered(baseObject);
+            }
+        }
+        
     }
 
     [ObserversRpc(requireServer: true)]
@@ -188,6 +231,8 @@ public class ObjectManager : NetworkBehaviour
     private static BaseObject GetInstance(SpawnObjectArgs args, ushort uid = 0, PlayerID? owner = null)
     {
         BaseObject baseObject = null;
+        PredictedObjectID? predictedObjectID = null;
+
         if (Instance._objectPool.TryGetValue(args.id, out var list))
         {
             baseObject = list.First();
@@ -199,21 +244,27 @@ public class ObjectManager : NetworkBehaviour
         {
             if (!RegistryManager.TryGetRegisteredObject(args.id, out BaseObject prefab)) return null;
 
-            baseObject = Instantiate(prefab);
-        }
-
-        baseObject.UID = uid != 0 ? uid : GetID();
-        if (ObjectRegistry.ContainsKey(baseObject.UID)) Debug.LogWarning($"(ObjectManager) Overwriting UID {baseObject.UID} to Object {baseObject}...");
-
-        if (owner.HasValue)
-        {
-            foreach (var networkBehaviour in baseObject.GetComponents<NetworkBehaviour>())
+            if (!prefab.TryGetComponent(out PredictedIdentity predictedComponent)) baseObject = Instantiate(prefab);
+            else
             {
-                networkBehaviour.GiveOwnership(owner);
+                predictedObjectID = PredictionManagerReferencer.Instance.hierarchy.Create(prefab.gameObject, owner);
+                if (!predictedObjectID.Value.TryGetComponent(PredictionManagerReferencer.Instance, out BaseObject newBaseObject))
+                {
+                    Debug.LogError($"(ObjectManager) The spawned object with PrefabID {args.id} has a PredictedIdentity component but no BaseObject component.");
+                    return null;
+                }
+
+                baseObject = newBaseObject;
             }
         }
 
+        baseObject.UID = uid != 0 ? uid : GetID();
+        baseObject.GiveOwnership(owner);
+
+        if (ObjectRegistry.TryGetValue(baseObject.UID, out BaseObject old)) Debug.LogWarning($"(ObjectManager) Overwriting Object {old} to Object {baseObject}...");
+
         RegisterObject(baseObject);
+        if (Instance.isServer && predictedObjectID.HasValue) RegisterPrediction_Clients(predictedObjectID.Value, baseObject.UID, owner);
 
         return baseObject;
     }

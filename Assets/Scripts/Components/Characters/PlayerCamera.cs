@@ -23,7 +23,7 @@ public class PlayerCamera : MonoBehaviour
     private Vector2 _unhandledlookDelta;
     private bool _rotateCameraManually;
 
-    public Vector3 PlanarForward
+    public Vector3 Forward
     {
         get
         {
@@ -32,7 +32,7 @@ public class PlayerCamera : MonoBehaviour
         }
     }
 
-    public Vector3 PlanarRight
+    public Vector3 Right
     {
         get
         {
@@ -80,7 +80,7 @@ public class PlayerCamera : MonoBehaviour
 
             _unhandledlookDelta = Vector2.zero;
         }
-        else if (_player.MovementStateMachine.CurrentSpeed > 0f)
+        else if (_player.Movement.currentState.currentHorizontalVelocity.magnitude > 0f)
         {
             float targetYaw = _referencePoint.eulerAngles.y;
 
@@ -112,7 +112,7 @@ public class PlayerCamera : MonoBehaviour
         _currentYaw = euler.y;
         _currentPitch = euler.x;
 
-        _player.MovementSyncer?.AssignCamera(this);
+        _player.AssignCamera(this);
 
         EventManager.InputEvents.RotateCameraPressed += HandleRotateCameraPressed;
         EventManager.InputEvents.Look += HandleLook;

@@ -15,6 +15,8 @@ public class ObjectNetworkID : NetworkBehaviour
         }
     }
 
+    public bool IsReady => isFullySpawned;
+
     private SyncVar<ushort> _uid = new(0);
     private List<Action> _pendingActions = new List<Action>();
 
@@ -44,4 +46,6 @@ public class ObjectNetworkID : NetworkBehaviour
     {
         Debug.Log($"UID: {UID}");
     }
+
+    
 }
