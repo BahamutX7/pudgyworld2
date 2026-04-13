@@ -28,13 +28,15 @@ public class ReconnectSyncer : NetworkBehaviour, ILoadStep
             return;
         }
 
-        ProgressTracker objectSpawningTracker = new();
+        /*
+        ProgressTracker tracker = new();
 
         progressTracker.TrackSubprocesses(
-            objectSpawningTracker
+            tracker
         );
 
         await ObjectManager.SetAllRegisteredObjectsAsync(await GetServerObjectRegistry(), objectSpawningTracker);
+        */
     }
     #endregion
 
@@ -43,14 +45,6 @@ public class ReconnectSyncer : NetworkBehaviour, ILoadStep
         if (EventManager.Instance == null) return;
 
         if (isServer) EventManager.LoadingEvents.LoadingComplete -= HandleLoadingComplete;
-    }
-
-    [ServerRpc(requireOwnership: false)]
-    private Task<List<ObjectID>> GetServerObjectRegistry()
-    {
-        if (ObjectManager.Instance == null) return null;
-
-        return Task.FromResult(ObjectManager.GetAllRegisteredObjects());
     }
 
     private void HandleLoadingComplete()

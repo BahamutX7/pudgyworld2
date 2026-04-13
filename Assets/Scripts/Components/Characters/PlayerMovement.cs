@@ -108,7 +108,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
         void OnSpawned()
         {
             // only sync input for the local player and the server
-            if (!_player.OwnerIsLocalPlayer && !isServer) return;
+            if (!_player.OwnerIsLocalPlayer() && !isServer) return;
 
             // server doesn't write to Predicted MovementContexts or SyncInputs
             if (!isServer) RegisterClientInputHandlers();

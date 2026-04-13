@@ -1,4 +1,5 @@
 using PurrNet;
+using PurrNet.Prediction;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,6 +11,7 @@ public class PlayerManager : NetworkBehaviour
     public static IReadOnlyDictionary<PlayerID, Player> PlayerCharacters => Instance._playerCharacters;
     public static int PlayerCount => Instance._playerList.Count;
 
+    [SerializeField] private GameObject _playerPrefab;
     [SerializeField] private List<PlayerID> _seenPlayers = new List<PlayerID>();
     [SerializeField] private List<PlayerID> _playerList = new List<PlayerID>();
     [SerializeField] private Dictionary<PlayerID, Player> _playerCharacters = new Dictionary<PlayerID, Player>();
@@ -18,7 +20,6 @@ public class PlayerManager : NetworkBehaviour
     {
         if (!isServer) return;
         if (CurrentPlayers.Count == 0) { Debug.LogWarning("(PlayerManager) No players to check."); return; }
-        if (!RegistryManager.CommonIDs.TryGetValue(CommonID.Player, out string playerPrefabId) || string.IsNullOrEmpty(playerPrefabId)) { Debug.LogError($"(PlayerManager) The Registry doesn't define a PrefabID for the CommonID {CommonID.Player}"); return; }
 
         Debug.Log($"(PlayerManager) Checking Spawned Characters...");
 
@@ -27,11 +28,11 @@ public class PlayerManager : NetworkBehaviour
             if (_playerCharacters.ContainsKey(player)) continue;
             if (localPlayer.HasValue && player == localPlayer.Value) continue; // don't spawn a player for the server
 
-            if (!ObjectManager.TrySpawnObject_Server(new SpawnObjectArgs(playerPrefabId), out BaseObject obj, player)) continue;
-            if (obj is not Player newPlayer) continue;
+            if (!PredictionManager.TryCreate(_playerPrefab, out var newInstance, owner: player)) continue;
+            if (!newInstance.TryGetComponent(out Player newPlayerComponent)) continue;
 
-            _playerCharacters[player] = newPlayer;
-            Debug.Log($"(PlayerManager) Spawned Character for Player {player} with UID {obj.UID}");
+            _playerCharacters[player] = newPlayerComponent;
+            Debug.Log($"(PlayerManager) Spawned Character for Player {player}");
         }
     }
 

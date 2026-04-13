@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent (typeof(ServerEvents), typeof(ClientEvents), typeof(InputEvents))]
-[RequireComponent (typeof(LoadingEvents), typeof(SettingsEvents), typeof(ActionEvents))]
+[RequireComponent (typeof(LoadingEvents), typeof(SettingsEvents))]
 public class EventManager : MonoBehaviour
 {
     public static EventManager Instance { get; private set; }
@@ -11,14 +11,12 @@ public class EventManager : MonoBehaviour
     public static InputEvents InputEvents => Instance._inputEvents;
     public static LoadingEvents LoadingEvents => Instance._loadingEvents;
     public static SettingsEvents SettingsEvents => Instance._settingsEvents;
-    public static ActionEvents ActionEvents => Instance._actionEvents;
 
     private ServerEvents _serverEvents;
     private ClientEvents _clientEvents;
     private InputEvents _inputEvents;
     private LoadingEvents _loadingEvents;
     private SettingsEvents _settingsEvents;
-    private ActionEvents _actionEvents;
 
     private void Awake()
     {
@@ -32,7 +30,6 @@ public class EventManager : MonoBehaviour
             _inputEvents = GetComponent<InputEvents>();
             _loadingEvents = GetComponent<LoadingEvents>();
             _settingsEvents = GetComponent<SettingsEvents>();
-            _actionEvents = GetComponent<ActionEvents>();
         }
         else Destroy(gameObject);
     }
@@ -48,7 +45,6 @@ public class EventManager : MonoBehaviour
             _inputEvents = null;
             _loadingEvents = null;
             _settingsEvents = null;
-            _actionEvents = null;
         }
     }
 }
