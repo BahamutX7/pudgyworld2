@@ -31,6 +31,14 @@ public class PredictionManager : MonoBehaviour
         return predictedObjectID.TryGetGameObject(Instance, out newInstance);
     }
 
+    public static void Destroy(GameObject instance)
+    {
+        if (Instance == null) return;
+        if (instance == null) return;
+
+        Instance.hierarchy.Delete(instance);
+    }
+
     private void Awake()
     {
         if (Instance == null)

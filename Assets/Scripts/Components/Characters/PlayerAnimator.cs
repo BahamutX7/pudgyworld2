@@ -1,8 +1,12 @@
+using BlueMuffinGames.Extensions;
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerMovement))]
 public class PlayerAnimator : MonoBehaviour
 {
+    public const string THROW_TRIGGER = "throw";
+
     private const string IDLE_TRIGGER = "idle";
     private const string WALK_TRIGGER = "walk";
     private const string SLIDE_TRIGGER = "slide";
@@ -15,6 +19,24 @@ public class PlayerAnimator : MonoBehaviour
 
     private bool _jumpedAndInAir = false;
     private string _lastTrigger = string.Empty;
+    
+    private string _overrideTrigger = string.Empty;
+    private Coroutine _currentOverrideTimer;
+
+    public void SetOverrideTrigger(string trigger, float duration)
+    {
+        _overrideTrigger = trigger;
+        _animator.SetTrigger(trigger);
+
+        if (_currentOverrideTimer != null) StopCoroutine(_currentOverrideTimer);
+        _currentOverrideTimer = this.StartTimer(duration, onTimeout: () => 
+        { 
+            _overrideTrigger = string.Empty;
+
+            // restore last trigger
+            if (!string.IsNullOrEmpty(_lastTrigger)) _animator.SetTrigger(_lastTrigger);
+        });
+    }
 
     private void Awake()
     {
@@ -42,7 +64,7 @@ public class PlayerAnimator : MonoBehaviour
         if (_animator == null) return;
         if (_lastTrigger == trigger) return;
 
-        _animator.SetTrigger(trigger);
+        if (string.IsNullOrEmpty(_overrideTrigger)) _animator.SetTrigger(trigger);
         _lastTrigger = trigger;
     }
 

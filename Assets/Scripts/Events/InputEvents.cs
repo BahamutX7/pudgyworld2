@@ -10,6 +10,7 @@ public class InputEvents : MonoBehaviour
     public event Action<bool> SlidePressed = delegate { };
     public event Action<bool> JumpPressed = delegate { };
     public event Action<bool> RotateCameraPressed = delegate { };
+    public event Action<bool> ThrowSnowballPressed = delegate { };
 
     public void OnMove(InputAction.CallbackContext context)
     {
@@ -56,6 +57,19 @@ public class InputEvents : MonoBehaviour
                 break;
             case InputActionPhase.Canceled:
                 RotateCameraPressed?.Invoke(false);
+                break;
+        }
+    }
+
+    public void OnThrowSnowball(InputAction.CallbackContext context)
+    {
+        switch (context.phase)
+        {
+            case InputActionPhase.Performed:
+                ThrowSnowballPressed?.Invoke(true);
+                break;
+            case InputActionPhase.Canceled:
+                ThrowSnowballPressed?.Invoke(false);
                 break;
         }
     }

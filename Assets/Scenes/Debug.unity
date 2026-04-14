@@ -1925,6 +1925,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: e2a878a8-86f2-476f-b938-3803f64c3f4b
     m_ActionName: 'Player/RotateCamera[/Mouse/leftButton]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 991939821}
+        m_TargetAssemblyTypeName: InputEvents, Assembly-CSharp
+        m_MethodName: OnThrowSnowball
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: ceefe26c-608a-4878-a6c7-7599222cb76b
+    m_ActionName: 'Player/ThrowSnowball[/Keyboard/f]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 

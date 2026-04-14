@@ -30,10 +30,10 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 
     protected override void GetFinalInput(ref Input input)
     {
-        if (_player.PlayerCamera == null) return;
+        if (_player.Camera == null) return;
 
-        _localInputData.cameraForward = _player.PlayerCamera.Forward;
-        _localInputData.cameraRight = _player.PlayerCamera.Right;
+        _localInputData.cameraForward = _player.Camera.Forward;
+        _localInputData.cameraRight = _player.Camera.Right;
 
         input = _localInputData;
     }
