@@ -15,8 +15,8 @@ MonoBehaviour:
   _autoGenerate: 1
   _folder: {fileID: 102900000, guid: 00000000000000001000000000000000, type: 3}
   _defaultPooling:
-    usePooling: 0
-    initialSize: 0
+    usePooling: 1
+    initialSize: 10
   _prefabs: []
   _newPrefabs:
   - prefab: {fileID: 6503543894633069072, guid: bf381a79b58c8494d9c52b7fbef7bbec, type: 3}
@@ -25,5 +25,5 @@ MonoBehaviour:
       initialSize: 0
   - prefab: {fileID: 8509600239259167563, guid: afb3d61a96ac780489492f53f01d560d, type: 3}
     pooling:
-      usePooling: 0
-      initialSize: 0
+      usePooling: 1
+      initialSize: 10

@@ -69,7 +69,7 @@ public class Player : BaseObject<Player.Input, Player.State>
         if (!PredictionManager.TryCreate(_snowballPrefab, out var newInstance, owner: owner, position: origin.position)) return;
         if (!newInstance.TryGetComponent(out Snowball snowball)) return;
 
-        snowball.SetSourceCollider(Collider);
+        snowball.SetSource(this);
         snowball.ApplyInitialVelocity(transform);
 
     }

@@ -1,5 +1,6 @@
 using BlueMuffinGames.Utility;
 using PurrNet.Prediction;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(ColliderEvents), typeof(PredictedRigidbody))]
@@ -9,11 +10,18 @@ public class Snowball : BaseObject
 
     private ColliderEvents _colliderEvents;
     private PredictedRigidbody _rb;
+
+    private Player _source;
     private Collider _sourceCollider;
+
+    private HashSet<Collider> _processedColliders = new();
+    private bool _isActive = false;
 
     public override void Initialize()
     {
         base.Initialize();
+
+        _processedColliders.Clear();
 
         _colliderEvents = GetComponent<ColliderEvents>();
         _rb = GetComponent<PredictedRigidbody>();
@@ -21,9 +29,10 @@ public class Snowball : BaseObject
         _colliderEvents.TriggerEnter += HandleTriggerEnter;
     }
 
-    public void SetSourceCollider(Collider sourceCollider)
+    public void SetSource(Player player)
     {
-        _sourceCollider = sourceCollider;
+        _source = player;
+        _sourceCollider = player.Collider;
     }
 
     public void ApplyInitialVelocity(Transform source)
@@ -31,6 +40,8 @@ public class Snowball : BaseObject
         if (_rb == null) return;
 
         _rb.linearVelocity = source.TransformDirection(_initialVelocity);
+
+        _isActive = true;
     }
 
     protected override void UnregisterEventHandlers()
@@ -42,8 +53,14 @@ public class Snowball : BaseObject
 
     private void HandleTriggerEnter(Collider collider)
     {
+        if (!_isActive) return;
+        if (_processedColliders.Contains(collider)) return;
         if (collider == _sourceCollider) return;
 
+        _processedColliders.Add(collider);
+        _isActive = false;
+
+        if (_source.OwnerIsLocalPlayer() && EventManager.Instance != null) EventManager.PlayerEvents.OnSnowballHit(); 
         PredictionManager.Destroy(gameObject);
     }
 }
