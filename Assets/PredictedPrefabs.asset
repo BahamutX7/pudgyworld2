@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fd6605d666f95f479712408e07522e5, type: 3}
   m_Name: PredictedPrefabs
   m_EditorClassIdentifier: PurrNet.Prediction::PurrNet.Prediction.PredictedPrefabs
-  _autoGenerate: 1
+  _autoGenerate: 0
   _folder: {fileID: 102900000, guid: 00000000000000001000000000000000, type: 3}
   _defaultPooling:
     usePooling: 1
