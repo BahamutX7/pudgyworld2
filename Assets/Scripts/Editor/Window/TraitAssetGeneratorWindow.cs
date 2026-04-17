@@ -18,7 +18,7 @@ public class TraitAssetGeneratorWindow : ExtendedEditorWindow
     private Vector2 _definitionsResultScrollPos;
     private Vector2 _prefabsResultScrollPos;
 
-    [MenuItem("Tools/PudgyWorld/TraitDefinition Generator")]
+    [MenuItem("Tools/PudgyWorld/Trait Asset Generator")]
     public static void Open()
     {
         GetWindow<TraitAssetGeneratorWindow>();
