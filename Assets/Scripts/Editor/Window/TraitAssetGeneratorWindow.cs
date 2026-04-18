@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEditor;
+using UnityEditor.Rendering;
 using UnityEngine;
 
 public class TraitAssetGeneratorWindow : ExtendedEditorWindow
@@ -256,13 +257,14 @@ public class TraitAssetGeneratorWindow : ExtendedEditorWindow
 
         if (!TryGetSourceModels(sourcePath, out var models, out var getSourceModelsResult)) { result.Add(getSourceModelsResult); return result; }
 
-        if (AssetDatabase.FindAssets($"t:{nameof(TraitDefinition)}", new[] {definitionsPath}).Length == 0) { result.Add(("No definitions found at definitions folder. Generate definitions before prefabs.", MessageType.Error)); return result; }
+        if (AssetDatabase.FindAssets($"t:{nameof(TraitDefinition)}", new[] { definitionsPath }).Length == 0) { result.Add(("No definitions found at definitions folder. Generate definitions before prefabs.", MessageType.Error)); return result; }
 
         int processCount = 0;
         int newPrefabCount = 0;
         int skippedPrefabCount = 0;
 
         bool processCanceled = false;
+        List<(GameObject newObject, string path)> assetsToSave = new();
 
         try
         {
@@ -299,14 +301,14 @@ public class TraitAssetGeneratorWindow : ExtendedEditorWindow
                 // construct new prefab
                 GameObject newObject = new GameObject(name);
                 PlayerTrait newTrait = newObject.AddComponent<PlayerTrait>();
-                newTrait.AssignDefinition(correspondingDefinition);
                 GameObject newModel = PrefabUtility.InstantiatePrefab(model) as GameObject;
                 newModel.transform.SetParent(newObject.transform);
 
-                // save prefab
-                PrefabUtility.SaveAsPrefabAsset(newObject, fullPath);
+                newTrait.AssignDefinition(correspondingDefinition);
+                newTrait.AssignSkinnedMeshRenderer(newModel.GetComponentsInChildren<SkinnedMeshRenderer>());
 
-                DestroyImmediate(newObject);
+                // queue for saving
+                assetsToSave.Add((newObject, fullPath));
 
                 newPrefabCount++;
             }
@@ -318,8 +320,28 @@ public class TraitAssetGeneratorWindow : ExtendedEditorWindow
 
         if (processCanceled) return result;
 
-        AssetDatabase.SaveAssets();
-        AssetDatabase.Refresh();
+        try
+        {
+            AssetDatabase.StartAssetEditing();
+
+            // save all assets after
+            for (int i = 0; i < assetsToSave.Count; i++)
+            {
+                var pair = assetsToSave[i];
+
+                EditorUtility.DisplayProgressBar($"Saving prefab {pair.newObject.name}...", $"Prefab {i + 1}/{assetsToSave.Count}", i / (float)assetsToSave.Count);
+
+                PrefabUtility.SaveAsPrefabAsset(pair.newObject, pair.path);
+                DestroyImmediate(pair.newObject);
+            }
+        }
+        finally
+        {
+            EditorUtility.ClearProgressBar();
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            AssetDatabase.StopAssetEditing();
+        }
 
         result.Add(($"Generated {newPrefabCount} prefabs. Skipped {skippedPrefabCount} prefabs.", MessageType.Info));
 

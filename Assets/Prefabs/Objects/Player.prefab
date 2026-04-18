@@ -45,6 +45,7 @@ GameObject:
   - component: {fileID: 2976553348407523672}
   - component: {fileID: 7098269094954581746}
   - component: {fileID: -2662417717593987444}
+  - component: {fileID: 3640096036246238175}
   - component: {fileID: 3675057347956668882}
   - component: {fileID: 4081419847973741938}
   - component: {fileID: 6270130039259694863}
@@ -108,6 +109,7 @@ MonoBehaviour:
   _snowballPrefab: {fileID: 8509600239259167563, guid: afb3d61a96ac780489492f53f01d560d, type: 3}
   _throwSnowballAnimationDuration: 0.25
   _throwCooldown: 1
+  _armatureRootBone: {fileID: 6062735036960484864}
 --- !u!114 &2976553348407523672
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -159,6 +161,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
   _animator: {fileID: 4560448501921454602}
   _movingThreshold: 1
+--- !u!114 &3640096036246238175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6503543894633069072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fb232e271ff7b245804e379f374b38e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TraitEquipper
+  _repeatInputFactor: 0.8
+  _extrapolateInput: 1
+  _defaultSkin: {fileID: 954042065246834033}
 --- !u!136 &3675057347956668882
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -291,12 +308,20 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8343484511532254971, guid: 7325e079fd8a7dd43a3d6e51ba8d0188, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8343484511532254971, guid: 7325e079fd8a7dd43a3d6e51ba8d0188, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: 7325e079fd8a7dd43a3d6e51ba8d0188, type: 3}
       propertyPath: m_Name
       value: player_pudgy
+      objectReference: {fileID: 0}
+    - target: {fileID: 1630794972795428178, guid: 7325e079fd8a7dd43a3d6e51ba8d0188, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1630794972795428178, guid: 7325e079fd8a7dd43a3d6e51ba8d0188, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -318,6 +343,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 4560448501921454602}
   m_SourcePrefab: {fileID: 100100000, guid: 7325e079fd8a7dd43a3d6e51ba8d0188, type: 3}
+--- !u!137 &954042065246834033 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1630794972795428178, guid: 7325e079fd8a7dd43a3d6e51ba8d0188, type: 3}
+  m_PrefabInstance: {fileID: 1989693108784697379}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1683684933738605938 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 7325e079fd8a7dd43a3d6e51ba8d0188, type: 3}
@@ -348,6 +378,11 @@ Animator:
 --- !u!4 &2023935006645876680 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7325e079fd8a7dd43a3d6e51ba8d0188, type: 3}
+  m_PrefabInstance: {fileID: 1989693108784697379}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6062735036960484864 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5746564759562468899, guid: 7325e079fd8a7dd43a3d6e51ba8d0188, type: 3}
   m_PrefabInstance: {fileID: 1989693108784697379}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &7975688652779676419 stripped

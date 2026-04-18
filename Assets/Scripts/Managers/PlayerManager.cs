@@ -28,7 +28,7 @@ public class PlayerManager : NetworkBehaviour
             if (_playerCharacters.ContainsKey(player)) continue;
             if (localPlayer.HasValue && player == localPlayer.Value) continue; // don't spawn a player for the server
 
-            if (!PredictionManager.TryCreate(_playerPrefab, out var newInstance, owner: player)) continue;
+            if (!PredictionManager.TryCreate(_playerPrefab, out GameObject newInstance, owner: player)) continue;
             if (!newInstance.TryGetComponent(out Player newPlayerComponent)) continue;
 
             _playerCharacters[player] = newPlayerComponent;

@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &6663420523034402053
+--- !u!1 &2927493653708521743
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,8 +8,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 7726757546334297773}
-  - component: {fileID: 5436619560211171249}
+  - component: {fileID: 8646357769105026297}
+  - component: {fileID: 586159216495576321}
   m_Layer: 0
   m_Name: head_cloud_rare
   m_TagString: Untagged
@@ -17,42 +17,46 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &7726757546334297773
+--- !u!4 &8646357769105026297
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6663420523034402053}
+  m_GameObject: {fileID: 2927493653708521743}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8918873489784959856}
+  - {fileID: 8667713455884918654}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5436619560211171249
+--- !u!114 &586159216495576321
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6663420523034402053}
+  m_GameObject: {fileID: 2927493653708521743}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8ce54c4e6eeb58e4e91dca53cf1a503c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerTrait
+  _repeatInputFactor: 0.8
+  _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 38941229c2f1362458c4950d10fcded6, type: 2}
---- !u!1001 &8956689143165523099
+  _skinnedMeshRenderers:
+  - {fileID: 1711886425029625228}
+--- !u!1001 &9206305467001321621
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 7726757546334297773}
+    m_TransformParent: {fileID: 8646357769105026297}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 0bfa2c6342a5395488b8c41b0e0b190d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -103,8 +107,13 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0bfa2c6342a5395488b8c41b0e0b190d, type: 3}
---- !u!4 &8918873489784959856 stripped
+--- !u!137 &1711886425029625228 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -1728667944827880167, guid: 0bfa2c6342a5395488b8c41b0e0b190d, type: 3}
+  m_PrefabInstance: {fileID: 9206305467001321621}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8667713455884918654 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0bfa2c6342a5395488b8c41b0e0b190d, type: 3}
-  m_PrefabInstance: {fileID: 8956689143165523099}
+  m_PrefabInstance: {fileID: 9206305467001321621}
   m_PrefabAsset: {fileID: 0}

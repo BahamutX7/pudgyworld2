@@ -12,7 +12,12 @@ public class Player : BaseObject<Player.Input, Player.State>
     [SerializeField] private float _throwSnowballAnimationDuration = 1.0f;
     [SerializeField] private float _throwCooldown = 1f;
 
+    [Header("Traits")]
+    [SerializeField] private Transform _armatureRootBone;
+
     public Transform CameraReferencePoint => _cameraReferencePoint;
+    public Transform ArmatureRootBone => _armatureRootBone;
+
     public PlayerMovement Movement { get; private set; }
     public PlayerCamera Camera { get; private set; }
     public PlayerAnimator Animator { get; private set; }
@@ -66,7 +71,7 @@ public class Player : BaseObject<Player.Input, Player.State>
 
         var origin = _handTransform ?? transform;
 
-        if (!PredictionManager.TryCreate(_snowballPrefab, out var newInstance, owner: owner, position: origin.position)) return;
+        if (!PredictionManager.TryCreate(_snowballPrefab, out GameObject newInstance, owner: owner, position: origin.position)) return;
         if (!newInstance.TryGetComponent(out Snowball snowball)) return;
 
         snowball.SetSource(this);
