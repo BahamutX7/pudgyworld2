@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 07aa54981c5ebe04a9de52d3c9d79330, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 2525921319602057020}
+  _skinnedMeshRenderers: []
 --- !u!1001 &1870214007570530348
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4973744522073411824, guid: 88f5ad881dc32bd40886b307bdad3e1e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: 88f5ad881dc32bd40886b307bdad3e1e, type: 3}
       propertyPath: m_Name
       value: Body_CaptainPenguSuit_Rare
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &2197454004853598151 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 88f5ad881dc32bd40886b307bdad3e1e, type: 3}
-  m_PrefabInstance: {fileID: 1870214007570530348}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &2525921319602057020 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -4973744522073411824, guid: 88f5ad881dc32bd40886b307bdad3e1e, type: 3}
   m_PrefabInstance: {fileID: 1870214007570530348}
   m_PrefabAsset: {fileID: 0}

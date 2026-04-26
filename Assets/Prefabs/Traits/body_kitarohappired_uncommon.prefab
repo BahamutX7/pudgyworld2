@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 7ff3fc96a2355684892b2362d1c6f4ed, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 3655224009516768174}
+  _skinnedMeshRenderers: []
 --- !u!1001 &618437476090282335
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,6 +101,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Body_KitaroHappiRed_Uncommon
       objectReference: {fileID: 0}
+    - target: {fileID: 4191962045796539121, guid: 447ad7d993890b64eb200220bbbc937f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &1089757752225162932 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 447ad7d993890b64eb200220bbbc937f, type: 3}
-  m_PrefabInstance: {fileID: 618437476090282335}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &3655224009516768174 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 4191962045796539121, guid: 447ad7d993890b64eb200220bbbc937f, type: 3}
   m_PrefabInstance: {fileID: 618437476090282335}
   m_PrefabAsset: {fileID: 0}

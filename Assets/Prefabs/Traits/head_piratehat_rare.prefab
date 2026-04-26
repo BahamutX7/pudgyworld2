@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: a2ce9018aa55684418761b800193a4e9, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 3786423658501136894}
+  _skinnedMeshRenderers: []
 --- !u!1001 &6566544229895873491
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -1176255966651497939, guid: 4b9e02b985d8b4c4c8d47d8730263bb4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: 4b9e02b985d8b4c4c8d47d8730263bb4, type: 3}
       propertyPath: m_Name
       value: Head_PirateHat_Rare
@@ -107,11 +110,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4b9e02b985d8b4c4c8d47d8730263bb4, type: 3}
---- !u!137 &3786423658501136894 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -1176255966651497939, guid: 4b9e02b985d8b4c4c8d47d8730263bb4, type: 3}
-  m_PrefabInstance: {fileID: 6566544229895873491}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6677629140518618168 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4b9e02b985d8b4c4c8d47d8730263bb4, type: 3}

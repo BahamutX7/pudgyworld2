@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 61b3ced7c313e7a4f8741dae222e844e, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 7009920680951232425}
+  _skinnedMeshRenderers: []
 --- !u!1001 &4429250335158416197
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -2576087512222628628, guid: 0509b940aa56ebb47972f86ed2d52966, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: 0509b940aa56ebb47972f86ed2d52966, type: 3}
       propertyPath: m_Name
       value: Head_WickedWickerHeadBasket_Rare
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &4250662247574590638 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0509b940aa56ebb47972f86ed2d52966, type: 3}
-  m_PrefabInstance: {fileID: 4429250335158416197}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &7009920680951232425 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -2576087512222628628, guid: 0509b940aa56ebb47972f86ed2d52966, type: 3}
   m_PrefabInstance: {fileID: 4429250335158416197}
   m_PrefabAsset: {fileID: 0}

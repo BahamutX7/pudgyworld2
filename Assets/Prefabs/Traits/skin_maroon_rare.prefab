@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: e262b4874e40cf441bb3e90754368e91, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 3531561715339460364}
+  _skinnedMeshRenderers: []
 --- !u!1001 &985569869865249114
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4850427134024870314, guid: 3cc5a5bef5dc4444a86bdc7db1c4a784, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: 3cc5a5bef5dc4444a86bdc7db1c4a784, type: 3}
       propertyPath: m_Name
       value: Skin_Maroon_Rare
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &731777688944512689 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3cc5a5bef5dc4444a86bdc7db1c4a784, type: 3}
-  m_PrefabInstance: {fileID: 985569869865249114}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &3531561715339460364 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -4850427134024870314, guid: 3cc5a5bef5dc4444a86bdc7db1c4a784, type: 3}
   m_PrefabInstance: {fileID: 985569869865249114}
   m_PrefabAsset: {fileID: 0}

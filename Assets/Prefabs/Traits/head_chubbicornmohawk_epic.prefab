@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 2621916fa17cf444e808f50f3d433af3, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 5615791267736825381}
+  _skinnedMeshRenderers: []
 --- !u!1001 &2846269538577667684
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -1544532946904516543, guid: 0daea1309bb6db1449a5163efc9e67c5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: 0daea1309bb6db1449a5163efc9e67c5, type: 3}
       propertyPath: m_Name
       value: Head_ChubbicornMohawk_Epic
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &2374877417972085135 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0daea1309bb6db1449a5163efc9e67c5, type: 3}
-  m_PrefabInstance: {fileID: 2846269538577667684}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &5615791267736825381 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -1544532946904516543, guid: 0daea1309bb6db1449a5163efc9e67c5, type: 3}
   m_PrefabInstance: {fileID: 2846269538577667684}
   m_PrefabAsset: {fileID: 0}

@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: a35540d3697a77a499bed97a8b0a6141, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 4946874691246434397}
+  _skinnedMeshRenderers: []
 --- !u!1001 &5192459959977628996
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 912408287339281689, guid: 1c9ca463c4ce3de4dadcff60ce8e5449, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: 1c9ca463c4ce3de4dadcff60ce8e5449, type: 3}
       propertyPath: m_Name
       value: Body_EggHuntHoodie_Common
@@ -107,11 +110,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1c9ca463c4ce3de4dadcff60ce8e5449, type: 3}
---- !u!137 &4946874691246434397 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 912408287339281689, guid: 1c9ca463c4ce3de4dadcff60ce8e5449, type: 3}
-  m_PrefabInstance: {fileID: 5192459959977628996}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5730245241481114287 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1c9ca463c4ce3de4dadcff60ce8e5449, type: 3}

@@ -48,9 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: c84a975f00862a642be59207ff93bee7, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 7181570751280971506}
-  - {fileID: 7719449732950770026}
+  _skinnedMeshRenderers: []
 --- !u!1001 &5772328037245916283
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -103,6 +101,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Face_SushiGlasses_Rare
       objectReference: {fileID: 0}
+    - target: {fileID: 3724896116018113161, guid: 82d15be6273578943b61fa32d1596ddd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
+    - target: {fileID: 4268167136835392785, guid: 82d15be6273578943b61fa32d1596ddd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -111,15 +117,5 @@ PrefabInstance:
 --- !u!4 &6310058444857504656 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 82d15be6273578943b61fa32d1596ddd, type: 3}
-  m_PrefabInstance: {fileID: 5772328037245916283}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &7181570751280971506 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 3724896116018113161, guid: 82d15be6273578943b61fa32d1596ddd, type: 3}
-  m_PrefabInstance: {fileID: 5772328037245916283}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &7719449732950770026 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 4268167136835392785, guid: 82d15be6273578943b61fa32d1596ddd, type: 3}
   m_PrefabInstance: {fileID: 5772328037245916283}
   m_PrefabAsset: {fileID: 0}

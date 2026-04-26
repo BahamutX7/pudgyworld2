@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: a356a6e87547e8947aae85ab6c874da5, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 6679514752795723519}
+  _skinnedMeshRenderers: []
 --- !u!1001 &8737413276490140938
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,16 +101,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Body_PongosBirthdayGift_Epic
       objectReference: {fileID: 0}
+    - target: {fileID: 2734776042486287349, guid: 3616c92739201124495957b60a69e88b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3616c92739201124495957b60a69e88b, type: 3}
---- !u!137 &6679514752795723519 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 2734776042486287349, guid: 3616c92739201124495957b60a69e88b, type: 3}
-  m_PrefabInstance: {fileID: 8737413276490140938}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &9136464887433095905 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3616c92739201124495957b60a69e88b, type: 3}

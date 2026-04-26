@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: e4e71abf7e4083b46bcc58c8ee6f2618, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 5010001732690761776}
+  _skinnedMeshRenderers: []
 --- !u!1001 &2015505730362295006
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,6 +101,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Skin_Ice_Rare
       objectReference: {fileID: 0}
+    - target: {fileID: 6809330213065693934, guid: d33be80e4e7a8344283847ec9823203f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &2049765329533347125 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d33be80e4e7a8344283847ec9823203f, type: 3}
-  m_PrefabInstance: {fileID: 2015505730362295006}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &5010001732690761776 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 6809330213065693934, guid: d33be80e4e7a8344283847ec9823203f, type: 3}
   m_PrefabInstance: {fileID: 2015505730362295006}
   m_PrefabAsset: {fileID: 0}

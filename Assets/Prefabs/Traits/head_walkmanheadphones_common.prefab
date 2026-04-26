@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 667bbfed34f7f5a4482094041ccd0eff, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 8903899989376709330}
+  _skinnedMeshRenderers: []
 --- !u!1001 &345272967102473496
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,6 +101,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Head_WalkmanHeadphones_Common
       objectReference: {fileID: 0}
+    - target: {fileID: 9177111402141652938, guid: 83a848e465dcadf4aabd8b8f1469d639, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &234220794447479539 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 83a848e465dcadf4aabd8b8f1469d639, type: 3}
-  m_PrefabInstance: {fileID: 345272967102473496}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &8903899989376709330 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 9177111402141652938, guid: 83a848e465dcadf4aabd8b8f1469d639, type: 3}
   m_PrefabInstance: {fileID: 345272967102473496}
   m_PrefabAsset: {fileID: 0}

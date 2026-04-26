@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 77afb67612d985c43b3b6c748b1f7bd2, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 2825506027044003759}
+  _skinnedMeshRenderers: []
 --- !u!1001 &5713615063002685696
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,16 +101,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Body_ShirtBlue_Common
       objectReference: {fileID: 0}
+    - target: {fileID: 7529139390064787119, guid: 413497f2ac959d748a5b285cd987acdf, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 413497f2ac959d748a5b285cd987acdf, type: 3}
---- !u!137 &2825506027044003759 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7529139390064787119, guid: 413497f2ac959d748a5b285cd987acdf, type: 3}
-  m_PrefabInstance: {fileID: 5713615063002685696}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5242312964645963499 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 413497f2ac959d748a5b285cd987acdf, type: 3}

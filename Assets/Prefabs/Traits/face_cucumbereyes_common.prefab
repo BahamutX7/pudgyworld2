@@ -48,9 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 6291987a38c5b4c4b8f0b0bbe20fc391, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 5498563423675975460}
-  - {fileID: 2407693019497500377}
+  _skinnedMeshRenderers: []
 --- !u!1001 &1358016996161872976
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -99,10 +97,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -2407606047360261260, guid: d1f866231e2f4f340b6ad1a0a8f556b7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: d1f866231e2f4f340b6ad1a0a8f556b7, type: 3}
       propertyPath: m_Name
       value: Face_CucumberEyes_Common
       objectReference: {fileID: 0}
+    - target: {fileID: 3724896116018113161, guid: d1f866231e2f4f340b6ad1a0a8f556b7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -111,15 +117,5 @@ PrefabInstance:
 --- !u!4 &1536321476332258235 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d1f866231e2f4f340b6ad1a0a8f556b7, type: 3}
-  m_PrefabInstance: {fileID: 1358016996161872976}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &2407693019497500377 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 3724896116018113161, guid: d1f866231e2f4f340b6ad1a0a8f556b7, type: 3}
-  m_PrefabInstance: {fileID: 1358016996161872976}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &5498563423675975460 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -2407606047360261260, guid: d1f866231e2f4f340b6ad1a0a8f556b7, type: 3}
   m_PrefabInstance: {fileID: 1358016996161872976}
   m_PrefabAsset: {fileID: 0}

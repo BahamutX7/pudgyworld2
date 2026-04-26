@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: e2e0e7589adfcf145add7ae7f4729e2e, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 4909690730862923420}
+  _skinnedMeshRenderers: []
 --- !u!1001 &8131864407917583403
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -5406406231809256777, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
       propertyPath: m_Name
       value: Body_AllYouNeedIsLoveAndAHoodie_Rare
@@ -107,11 +110,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
---- !u!137 &4909690730862923420 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -5406406231809256777, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
-  m_PrefabInstance: {fileID: 8131864407917583403}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8597537600236731328 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}

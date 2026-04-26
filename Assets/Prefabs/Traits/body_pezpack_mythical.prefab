@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 7566d66fc409b8d40aa3607e9a06a377, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 5111009285188689833}
+  _skinnedMeshRenderers: []
 --- !u!1001 &6494644963640345120
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7148216520073208439, guid: 4f48fbcc1df0bb548a0b2916f0fe1c71, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: 4f48fbcc1df0bb548a0b2916f0fe1c71, type: 3}
       propertyPath: m_Name
       value: Body_PezPack_Mythical
@@ -107,11 +110,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4f48fbcc1df0bb548a0b2916f0fe1c71, type: 3}
---- !u!137 &5111009285188689833 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -7148216520073208439, guid: 4f48fbcc1df0bb548a0b2916f0fe1c71, type: 3}
-  m_PrefabInstance: {fileID: 6494644963640345120}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6749528402470725067 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4f48fbcc1df0bb548a0b2916f0fe1c71, type: 3}

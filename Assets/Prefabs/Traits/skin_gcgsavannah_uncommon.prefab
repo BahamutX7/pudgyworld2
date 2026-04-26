@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 5f0bd8ce7f4a36241b0744bc35c7a030, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 8420594761495188105}
+  _skinnedMeshRenderers: []
 --- !u!1001 &9169467681520871350
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 836411775356663103, guid: 6abc48a3370abb041994a53f4b2a278e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: 6abc48a3370abb041994a53f4b2a278e, type: 3}
       propertyPath: m_Name
       value: Skin_GCGSavannah_Uncommon
@@ -107,11 +110,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6abc48a3370abb041994a53f4b2a278e, type: 3}
---- !u!137 &8420594761495188105 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 836411775356663103, guid: 6abc48a3370abb041994a53f4b2a278e, type: 3}
-  m_PrefabInstance: {fileID: 9169467681520871350}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8703988287116968029 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6abc48a3370abb041994a53f4b2a278e, type: 3}

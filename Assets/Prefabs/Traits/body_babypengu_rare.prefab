@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: f0fff0b8d424cdf4d82f9155019d3cbb, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 1352207769231103370}
+  _skinnedMeshRenderers: []
 --- !u!1001 &7092770119437812600
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,16 +101,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Body_BabyPengu_Rare
       objectReference: {fileID: 0}
+    - target: {fileID: 8118465197612701426, guid: 9242a73c5ce246041b6e05be8c197c63, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9242a73c5ce246041b6e05be8c197c63, type: 3}
---- !u!137 &1352207769231103370 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 8118465197612701426, guid: 9242a73c5ce246041b6e05be8c197c63, type: 3}
-  m_PrefabInstance: {fileID: 7092770119437812600}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7342043480491156627 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9242a73c5ce246041b6e05be8c197c63, type: 3}

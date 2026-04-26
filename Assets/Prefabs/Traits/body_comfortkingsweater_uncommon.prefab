@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 7f1f9aed0e8d2bc429bfd1e8b86aa87b, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 6613473999725697280}
+  _skinnedMeshRenderers: []
 --- !u!1001 &3448507315465908087
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -856729900785011081, guid: 2ec2ba6b502f8aa49b289215b40d8000, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: 2ec2ba6b502f8aa49b289215b40d8000, type: 3}
       propertyPath: m_Name
       value: Body_ComfortKingSweater_Uncommon
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &2905163005963733148 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2ec2ba6b502f8aa49b289215b40d8000, type: 3}
-  m_PrefabInstance: {fileID: 3448507315465908087}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &6613473999725697280 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -856729900785011081, guid: 2ec2ba6b502f8aa49b289215b40d8000, type: 3}
   m_PrefabInstance: {fileID: 3448507315465908087}
   m_PrefabAsset: {fileID: 0}

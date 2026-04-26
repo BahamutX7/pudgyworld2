@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 46ad0cd210bd4be4b949331f0ccdbe94, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 2399904494799879503}
+  _skinnedMeshRenderers: []
 --- !u!1001 &7199658457476211426
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4421268933178728531, guid: eeef7486ee2a8a246a013b0d0777bd00, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: eeef7486ee2a8a246a013b0d0777bd00, type: 3}
       propertyPath: m_Name
       value: Body_MechSuit_Rare
@@ -107,11 +110,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eeef7486ee2a8a246a013b0d0777bd00, type: 3}
---- !u!137 &2399904494799879503 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -4421268933178728531, guid: eeef7486ee2a8a246a013b0d0777bd00, type: 3}
-  m_PrefabInstance: {fileID: 7199658457476211426}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7233038586864256265 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: eeef7486ee2a8a246a013b0d0777bd00, type: 3}

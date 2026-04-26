@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 79a0b3c8f3f20d44ebd6dff1dae0840f, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 4811471045267765256}
+  _skinnedMeshRenderers: []
 --- !u!1001 &6503525045253203801
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7456572307617652911, guid: a0c2a1493f2116842b6e74078fb83095, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: a0c2a1493f2116842b6e74078fb83095, type: 3}
       propertyPath: m_Name
       value: Head_CreepzCap_Rare
@@ -107,11 +110,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a0c2a1493f2116842b6e74078fb83095, type: 3}
---- !u!137 &4811471045267765256 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -7456572307617652911, guid: a0c2a1493f2116842b6e74078fb83095, type: 3}
-  m_PrefabInstance: {fileID: 6503525045253203801}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6758655022785953970 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a0c2a1493f2116842b6e74078fb83095, type: 3}

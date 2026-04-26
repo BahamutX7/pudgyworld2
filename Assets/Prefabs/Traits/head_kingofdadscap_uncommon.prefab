@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 4e630ba9ba574b34dadd68b84c1a7919, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 5264361748838444031}
+  _skinnedMeshRenderers: []
 --- !u!1001 &3413973557453033010
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,6 +101,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Head_KingOfDadsCap_Uncommon
       objectReference: {fileID: 0}
+    - target: {fileID: 7380867362099815885, guid: de067f04acedb3b449728407cc0e29f9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &2948282850244159961 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: de067f04acedb3b449728407cc0e29f9, type: 3}
-  m_PrefabInstance: {fileID: 3413973557453033010}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &5264361748838444031 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7380867362099815885, guid: de067f04acedb3b449728407cc0e29f9, type: 3}
   m_PrefabInstance: {fileID: 3413973557453033010}
   m_PrefabAsset: {fileID: 0}

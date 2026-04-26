@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 1d2a02716926ca3468721e865ebe760d, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 7378499958997265310}
+  _skinnedMeshRenderers: []
 --- !u!1001 &5923945209175341451
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,6 +101,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Body_PenguPoncho_Rare
       objectReference: {fileID: 0}
+    - target: {fileID: 3770540204063052309, guid: aeac66ba9c767a84caeeafa3b3e03843, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &6178003783817666144 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aeac66ba9c767a84caeeafa3b3e03843, type: 3}
-  m_PrefabInstance: {fileID: 5923945209175341451}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &7378499958997265310 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 3770540204063052309, guid: aeac66ba9c767a84caeeafa3b3e03843, type: 3}
   m_PrefabInstance: {fileID: 5923945209175341451}
   m_PrefabAsset: {fileID: 0}

@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: f45a95961818d784589e880348b8a38c, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 2500931341968510476}
+  _skinnedMeshRenderers: []
 --- !u!1001 &7024607660944523516
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,16 +101,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Body_FiestaFlowerBlouse_Common
       objectReference: {fileID: 0}
+    - target: {fileID: 4884572422197120752, guid: 45baedab1c8064c47a687241aea6a4ca, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 45baedab1c8064c47a687241aea6a4ca, type: 3}
---- !u!137 &2500931341968510476 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 4884572422197120752, guid: 45baedab1c8064c47a687241aea6a4ca, type: 3}
-  m_PrefabInstance: {fileID: 7024607660944523516}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7419348395383023383 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 45baedab1c8064c47a687241aea6a4ca, type: 3}

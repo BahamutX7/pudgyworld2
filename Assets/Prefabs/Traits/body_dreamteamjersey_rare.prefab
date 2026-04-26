@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: e544dce21dc23a54f9bd42a187b5cb35, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 6072740373379844754}
+  _skinnedMeshRenderers: []
 --- !u!1001 &8005531181407230272
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,16 +101,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Body_DreamTeamJersey_Rare
       objectReference: {fileID: 0}
+    - target: {fileID: 4278394357812155346, guid: 8f4d9e182d8d9b24c943f96f2754ed84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8f4d9e182d8d9b24c943f96f2754ed84, type: 3}
---- !u!137 &6072740373379844754 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 4278394357812155346, guid: 8f4d9e182d8d9b24c943f96f2754ed84, type: 3}
-  m_PrefabInstance: {fileID: 8005531181407230272}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7535618719266520747 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8f4d9e182d8d9b24c943f96f2754ed84, type: 3}

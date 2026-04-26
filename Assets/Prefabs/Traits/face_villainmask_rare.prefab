@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 81e4f8331fcd07844b5067a707f2f4fd, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 5064702522781689629}
+  _skinnedMeshRenderers: []
 --- !u!1001 &1239332683568514449
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,6 +101,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Face_VillainMask_Rare
       objectReference: {fileID: 0}
+    - target: {fileID: 6303788913258357388, guid: 9a1cc3e2a4a4fe5429a4ded2e1deb27d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &1637137625429009018 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a1cc3e2a4a4fe5429a4ded2e1deb27d, type: 3}
-  m_PrefabInstance: {fileID: 1239332683568514449}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &5064702522781689629 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 6303788913258357388, guid: 9a1cc3e2a4a4fe5429a4ded2e1deb27d, type: 3}
   m_PrefabInstance: {fileID: 1239332683568514449}
   m_PrefabAsset: {fileID: 0}

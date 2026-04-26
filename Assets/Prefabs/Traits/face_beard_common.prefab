@@ -48,9 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 9de3b2a5d8e0dce4fa76eaea5875bf49, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 6835551028028044910}
-  - {fileID: 7623170215731412131}
+  _skinnedMeshRenderers: []
 --- !u!1001 &6519960622128420394
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -99,10 +97,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 335321177840230468, guid: b42e8f044d30a7c4c9070390cf95fd72, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: b42e8f044d30a7c4c9070390cf95fd72, type: 3}
       propertyPath: m_Name
       value: Face_Beard_Common
       objectReference: {fileID: 0}
+    - target: {fileID: 3724896116018113161, guid: b42e8f044d30a7c4c9070390cf95fd72, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -111,15 +117,5 @@ PrefabInstance:
 --- !u!4 &6769249822630392257 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b42e8f044d30a7c4c9070390cf95fd72, type: 3}
-  m_PrefabInstance: {fileID: 6519960622128420394}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &6835551028028044910 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 335321177840230468, guid: b42e8f044d30a7c4c9070390cf95fd72, type: 3}
-  m_PrefabInstance: {fileID: 6519960622128420394}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &7623170215731412131 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 3724896116018113161, guid: b42e8f044d30a7c4c9070390cf95fd72, type: 3}
   m_PrefabInstance: {fileID: 6519960622128420394}
   m_PrefabAsset: {fileID: 0}

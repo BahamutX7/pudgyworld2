@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: b176126333695bd428814800ba7062b2, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 4208017966608514265}
+  _skinnedMeshRenderers: []
 --- !u!1001 &7961941720897677173
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,16 +101,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Head_CowboyHat_Default
       objectReference: {fileID: 0}
+    - target: {fileID: 6060611189507791788, guid: 39631f321bcc6a947a44dfe829d70e77, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 39631f321bcc6a947a44dfe829d70e77, type: 3}
---- !u!137 &4208017966608514265 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 6060611189507791788, guid: 39631f321bcc6a947a44dfe829d70e77, type: 3}
-  m_PrefabInstance: {fileID: 7961941720897677173}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7634945739911233694 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 39631f321bcc6a947a44dfe829d70e77, type: 3}

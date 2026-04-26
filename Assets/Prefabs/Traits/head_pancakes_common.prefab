@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 8e4c670df2e5f7d4a9ce695ef937237f, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 7018309836905312683}
+  _skinnedMeshRenderers: []
 --- !u!1001 &5626188915133772089
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -5804516913776754542, guid: 9aff6754d3d82724ba860819f80f7818, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: 9aff6754d3d82724ba860819f80f7818, type: 3}
       propertyPath: m_Name
       value: Head_Pancakes_Common
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &5304823092411143890 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9aff6754d3d82724ba860819f80f7818, type: 3}
-  m_PrefabInstance: {fileID: 5626188915133772089}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &7018309836905312683 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -5804516913776754542, guid: 9aff6754d3d82724ba860819f80f7818, type: 3}
   m_PrefabInstance: {fileID: 5626188915133772089}
   m_PrefabAsset: {fileID: 0}

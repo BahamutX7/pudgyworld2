@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: bd496c8662fabfd4f8874ee420a17e31, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 8371667940801583073}
+  _skinnedMeshRenderers: []
 --- !u!1001 &6582600843616866120
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,6 +101,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Skin_DarkGrey_Common
       objectReference: {fileID: 0}
+    - target: {fileID: 3419423112829687977, guid: 65cd2412947a14545afc178053e6e249, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &6688023473765558435 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 65cd2412947a14545afc178053e6e249, type: 3}
-  m_PrefabInstance: {fileID: 6582600843616866120}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &8371667940801583073 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 3419423112829687977, guid: 65cd2412947a14545afc178053e6e249, type: 3}
   m_PrefabInstance: {fileID: 6582600843616866120}
   m_PrefabAsset: {fileID: 0}

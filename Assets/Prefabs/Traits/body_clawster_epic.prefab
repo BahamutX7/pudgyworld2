@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: b3f6c1b8371474b4c97940e8e01923ee, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 6538605655731076512}
+  _skinnedMeshRenderers: []
 --- !u!1001 &951654679793261720
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,6 +101,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Body_Clawster_Epic
       objectReference: {fileID: 0}
+    - target: {fileID: 6307642919148822840, guid: 201a933a827055c41939347c242404a0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &774141530701511539 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 201a933a827055c41939347c242404a0, type: 3}
-  m_PrefabInstance: {fileID: 951654679793261720}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &6538605655731076512 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 6307642919148822840, guid: 201a933a827055c41939347c242404a0, type: 3}
   m_PrefabInstance: {fileID: 951654679793261720}
   m_PrefabAsset: {fileID: 0}

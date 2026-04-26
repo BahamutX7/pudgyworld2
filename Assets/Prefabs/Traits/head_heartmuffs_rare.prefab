@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 7341cece184a40f44a30704de8d8f571, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 6696603311576413987}
+  _skinnedMeshRenderers: []
 --- !u!1001 &2552530660773548259
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,6 +101,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Head_HeartMuffs_Rare
       objectReference: {fileID: 0}
+    - target: {fileID: 9188315379469133760, guid: 3fd8a394099b68547b8073a10b42d280, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &2659041748513077000 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3fd8a394099b68547b8073a10b42d280, type: 3}
-  m_PrefabInstance: {fileID: 2552530660773548259}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &6696603311576413987 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 9188315379469133760, guid: 3fd8a394099b68547b8073a10b42d280, type: 3}
   m_PrefabInstance: {fileID: 2552530660773548259}
   m_PrefabAsset: {fileID: 0}

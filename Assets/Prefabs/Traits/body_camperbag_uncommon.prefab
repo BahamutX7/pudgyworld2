@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: efe20341222db724589da821021b0dc0, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 7395781745982370768}
+  _skinnedMeshRenderers: []
 --- !u!1001 &1796738720738059062
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -122630692511100698, guid: 37f9ef7455f889342b5a05b0dc8b808d, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: 37f9ef7455f889342b5a05b0dc8b808d, type: 3}
       propertyPath: m_Name
       value: Body_CamperBag_Uncommon
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &2262483929996281053 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 37f9ef7455f889342b5a05b0dc8b808d, type: 3}
-  m_PrefabInstance: {fileID: 1796738720738059062}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &7395781745982370768 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -122630692511100698, guid: 37f9ef7455f889342b5a05b0dc8b808d, type: 3}
   m_PrefabInstance: {fileID: 1796738720738059062}
   m_PrefabAsset: {fileID: 0}

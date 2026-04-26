@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: b646fa79e66515249bd8364748966ceb, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 4297429894349823511}
+  _skinnedMeshRenderers: []
 --- !u!1001 &7458992435041780554
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,16 +101,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Body_ManchesterCityHoodie_Mythical
       objectReference: {fileID: 0}
+    - target: {fileID: 6638345029219802461, guid: 368bbb81e4270524abc1e440d274fc0b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 368bbb81e4270524abc1e440d274fc0b, type: 3}
---- !u!137 &4297429894349823511 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 6638345029219802461, guid: 368bbb81e4270524abc1e440d274fc0b, type: 3}
-  m_PrefabInstance: {fileID: 7458992435041780554}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6920083626243695777 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 368bbb81e4270524abc1e440d274fc0b, type: 3}

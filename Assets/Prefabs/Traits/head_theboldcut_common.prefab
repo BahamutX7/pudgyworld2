@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 7e4afa7985bc4454cbfc1b7574067cc3, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 3196391899888862731}
+  _skinnedMeshRenderers: []
 --- !u!1001 &4165330553025687471
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7667968327223694940, guid: 3d27b09149bb22b4c994f98a63329f77, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: 3d27b09149bb22b4c994f98a63329f77, type: 3}
       propertyPath: m_Name
       value: Head_TheBoldcut_Common
@@ -107,11 +110,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3d27b09149bb22b4c994f98a63329f77, type: 3}
---- !u!137 &3196391899888862731 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -7667968327223694940, guid: 3d27b09149bb22b4c994f98a63329f77, type: 3}
-  m_PrefabInstance: {fileID: 4165330553025687471}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4486855632129886276 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3d27b09149bb22b4c994f98a63329f77, type: 3}

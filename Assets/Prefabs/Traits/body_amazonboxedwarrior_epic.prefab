@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 592e6ace2c57e9840a81c7ae773a50f8, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 4612273716707148838}
+  _skinnedMeshRenderers: []
 --- !u!1001 &6163173675301947310
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,16 +101,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Body_AmazonBoxedWarrior_Epic
       objectReference: {fileID: 0}
+    - target: {fileID: 1550904375232824200, guid: 8d964777ab1b9cd478453d555ac10d5e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8d964777ab1b9cd478453d555ac10d5e, type: 3}
---- !u!137 &4612273716707148838 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 1550904375232824200, guid: 8d964777ab1b9cd478453d555ac10d5e, type: 3}
-  m_PrefabInstance: {fileID: 6163173675301947310}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5912457411663503429 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8d964777ab1b9cd478453d555ac10d5e, type: 3}

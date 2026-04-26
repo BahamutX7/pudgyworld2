@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 66e19475ec4b71140a5d53fb2619a356, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 5261874531447223829}
+  _skinnedMeshRenderers: []
 --- !u!1001 &145978018594800796
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -3818083548031749495, guid: d0020c8df332f1448b1a1e3ae2235a4e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: d0020c8df332f1448b1a1e3ae2235a4e, type: 3}
       propertyPath: m_Name
       value: Head_RatHat_Uncommon
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &399737629100647287 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d0020c8df332f1448b1a1e3ae2235a4e, type: 3}
-  m_PrefabInstance: {fileID: 145978018594800796}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &5261874531447223829 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -3818083548031749495, guid: d0020c8df332f1448b1a1e3ae2235a4e, type: 3}
   m_PrefabInstance: {fileID: 145978018594800796}
   m_PrefabAsset: {fileID: 0}

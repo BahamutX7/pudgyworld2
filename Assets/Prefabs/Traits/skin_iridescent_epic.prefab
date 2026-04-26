@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 5cae9114034b5c845ac95991f9091556, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 61748446229519202}
+  _skinnedMeshRenderers: []
 --- !u!1001 &8404810796857652314
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -830706315400564936, guid: 3812a13cce231e844bcfc1859c043027, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: 3812a13cce231e844bcfc1859c043027, type: 3}
       propertyPath: m_Name
       value: Skin_Iridescent_Epic
@@ -107,11 +110,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3812a13cce231e844bcfc1859c043027, type: 3}
---- !u!137 &61748446229519202 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -830706315400564936, guid: 3812a13cce231e844bcfc1859c043027, type: 3}
-  m_PrefabInstance: {fileID: 8404810796857652314}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8298264526355960753 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3812a13cce231e844bcfc1859c043027, type: 3}

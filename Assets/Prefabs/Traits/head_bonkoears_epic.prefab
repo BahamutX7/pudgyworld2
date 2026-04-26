@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 893beae897442954398eb79ac328b955, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 4586814393220097929}
+  _skinnedMeshRenderers: []
 --- !u!1001 &1018172464531528036
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -5654580402770919699, guid: 39b9174995b65bf4f8a82f329b36cded, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     - target: {fileID: 919132149155446097, guid: 39b9174995b65bf4f8a82f329b36cded, type: 3}
       propertyPath: m_Name
       value: Head_BonkoEars_Epic
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &696930991054339727 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 39b9174995b65bf4f8a82f329b36cded, type: 3}
-  m_PrefabInstance: {fileID: 1018172464531528036}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &4586814393220097929 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -5654580402770919699, guid: 39b9174995b65bf4f8a82f329b36cded, type: 3}
   m_PrefabInstance: {fileID: 1018172464531528036}
   m_PrefabAsset: {fileID: 0}

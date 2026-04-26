@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: 838e24ecc71e4b7488d51d204096048b, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 6824277638041595656}
+  _skinnedMeshRenderers: []
 --- !u!1001 &5645534390365192079
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,6 +101,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Body_ImWithStoopidTee_Uncommon
       objectReference: {fileID: 0}
+    - target: {fileID: 1219424121371988103, guid: e97f9d5d40a7af242be4fb6a9e347e19, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &5319400836513306724 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e97f9d5d40a7af242be4fb6a9e347e19, type: 3}
-  m_PrefabInstance: {fileID: 5645534390365192079}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &6824277638041595656 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 1219424121371988103, guid: e97f9d5d40a7af242be4fb6a9e347e19, type: 3}
   m_PrefabInstance: {fileID: 5645534390365192079}
   m_PrefabAsset: {fileID: 0}

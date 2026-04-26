@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: c8554750c2f74cf49886be7dcef3113b, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 5906136942697551423}
+  _skinnedMeshRenderers: []
 --- !u!1001 &409147666939941737
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,6 +101,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Body_MythicalPixicalPenguin_Mythical
       objectReference: {fileID: 0}
+    - target: {fileID: 6078528964482958678, guid: cff97d378016ec64480e7042b597eae4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -110,10 +113,5 @@ PrefabInstance:
 --- !u!4 &155142052116427906 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: cff97d378016ec64480e7042b597eae4, type: 3}
-  m_PrefabInstance: {fileID: 409147666939941737}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &5906136942697551423 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 6078528964482958678, guid: cff97d378016ec64480e7042b597eae4, type: 3}
   m_PrefabInstance: {fileID: 409147666939941737}
   m_PrefabAsset: {fileID: 0}

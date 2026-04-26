@@ -48,8 +48,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _definition: {fileID: 11400000, guid: d63b12f73fbecff499d24abd105c70a1, type: 2}
-  _skinnedMeshRenderers:
-  - {fileID: 822202747052739545}
+  _skinnedMeshRenderers: []
 --- !u!1001 &8140540929773198699
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -102,16 +101,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Body_KitaroArmor_Rare
       objectReference: {fileID: 0}
+    - target: {fileID: 8903633860374632114, guid: 59912cc158582ff4ebd1dab1edc1e29a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 59912cc158582ff4ebd1dab1edc1e29a, type: 3}
---- !u!137 &822202747052739545 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 8903633860374632114, guid: 59912cc158582ff4ebd1dab1edc1e29a, type: 3}
-  m_PrefabInstance: {fileID: 8140540929773198699}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8607429630717442688 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 59912cc158582ff4ebd1dab1edc1e29a, type: 3}
