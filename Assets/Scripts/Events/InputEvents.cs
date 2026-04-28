@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,6 +10,8 @@ public class InputEvents : MonoBehaviour
     public event Action<bool> JumpPressed = delegate { };
     public event Action<bool> RotateCameraPressed = delegate { };
     public event Action<bool> ThrowSnowballPressed = delegate { };
+    public event Action Interact = delegate { };
+    public event Action Return = delegate { };
 
     public void OnMove(InputAction.CallbackContext context)
     {
@@ -70,6 +71,26 @@ public class InputEvents : MonoBehaviour
                 break;
             case InputActionPhase.Canceled:
                 ThrowSnowballPressed?.Invoke(false);
+                break;
+        }
+    }
+
+    public void OnInteract(InputAction.CallbackContext context)
+    {
+        switch (context.phase)
+        {
+            case InputActionPhase.Canceled:
+                Interact?.Invoke();
+                break;
+        }
+    }
+
+    public void OnReturn(InputAction.CallbackContext context)
+    {
+        switch (context.phase)
+        {
+            case InputActionPhase.Canceled:
+                Return?.Invoke();
                 break;
         }
     }

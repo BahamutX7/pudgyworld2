@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1862584629334297385
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3137553726442408559}
+  - component: {fileID: 8111681492403633646}
+  m_Layer: 0
+  m_Name: body_allyouneedisloveandahoodie_rare
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3137553726442408559
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1862584629334297385}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2911619521740080608}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8111681492403633646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1862584629334297385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ce54c4e6eeb58e4e91dca53cf1a503c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerTrait
+  _repeatInputFactor: 0.8
+  _extrapolateInput: 1
+  _definition: {fileID: 11400000, guid: e2e0e7589adfcf145add7ae7f4729e2e, type: 2}
+  _skinnedMeshRenderers:
+  - {fileID: 1952884207933550780}
+--- !u!1001 &3450496161361977867
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3137553726442408559}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5406406231809256777, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: dfb3a20768769494cac6262bfac13c2e, type: 2}
+    - target: {fileID: 919132149155446097, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
+      propertyPath: m_Name
+      value: Body_AllYouNeedIsLoveAndAHoodie_Rare
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
+--- !u!137 &1952884207933550780 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -5406406231809256777, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
+  m_PrefabInstance: {fileID: 3450496161361977867}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2911619521740080608 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4a2cfa5b52f7ec24fbbd73442a4543b6, type: 3}
+  m_PrefabInstance: {fileID: 3450496161361977867}
+  m_PrefabAsset: {fileID: 0}

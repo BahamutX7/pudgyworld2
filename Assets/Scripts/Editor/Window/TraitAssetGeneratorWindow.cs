@@ -2,16 +2,17 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEditor;
-using UnityEditor.Rendering;
 using UnityEngine;
 
 public class TraitAssetGeneratorWindow : ExtendedEditorWindow
 {
     private Object _sourceFolder;
-    private string _sourceNameDelimiter = string.Empty;
-
     private Object _definitionsFolder;
     private Object _prefabsFolder;
+
+    private string _sourceNameDelimiter = string.Empty;
+    private Object _materialOverride;
+    private bool _allowNoRarity = false;
 
     private List<(string message, MessageType type)> _generateDefinitionsResult = new();
     private List<(string message, MessageType type)> _generatePrefabsResult = new();
@@ -35,6 +36,8 @@ public class TraitAssetGeneratorWindow : ExtendedEditorWindow
 
         EditorGUILayout.LabelField("Config", EditorStyles.boldLabel);
         _sourceNameDelimiter = EditorGUILayout.TextField("Source Name Delimiter", _sourceNameDelimiter);
+        _materialOverride = EditorGUILayout.ObjectField("Material Override", _materialOverride, typeof(Object), false);
+        _allowNoRarity = EditorGUILayout.Toggle("Allow No Rarity", _allowNoRarity);
         EditorGUILayout.Space();
 
         EditorGUILayout.BeginHorizontal();
@@ -135,24 +138,17 @@ public class TraitAssetGeneratorWindow : ExtendedEditorWindow
                     continue;
                 }
 
-                // try deducing the display name based on the name
-                if (!TryGetDisplayName(name, out var displayName))
-                {
-                    result.Add(($"Failed to deduct the display name of model {fullPath}", MessageType.Warning));
-                    continue;
-                }
-
                 // try deducing the trait rarity based on the name
                 if (!TryGetRarity(name, out var rarity))
                 {
                     result.Add(($"Failed to deduct the rarity of model {fullPath}", MessageType.Warning));
-                    continue;
+                    
+                    if (!_allowNoRarity) continue;
                 }
 
                 TraitDefinition newInstance = CreateInstance<TraitDefinition>();
                 newInstance.AssignID(name);
                 newInstance.AssignType(traitType);
-                newInstance.AssignDisplayName(displayName);
                 newInstance.AssignRarity(rarity);
 
                 AssetDatabase.CreateAsset(newInstance, fullPath);
@@ -196,33 +192,9 @@ public class TraitAssetGeneratorWindow : ExtendedEditorWindow
             return false;
         }
 
-        bool TryGetDisplayName(string name, out string displayName)
-        {
-            displayName = name;
-            if (string.IsNullOrEmpty(name)) return false;
-
-            var split = name.Split(_sourceNameDelimiter);
-            if (split.Length < 3) return false;
-
-            var list = split.ToList();
-
-            // assume first is TraitType and last is Rarity
-            list.RemoveAt(0);
-            list.RemoveAt(list.Count - 1);
-
-            displayName = "";
-            for (int i = 0; i < list.Count; i++)
-            {
-                displayName += list[i].FirstCharacterToUpper();
-                if (i < list.Count - 1) displayName += " ";
-            }
-
-            return true;
-        }
-
         bool TryGetRarity(string name, out TraitRarity rarity)
         {
-            rarity = TraitRarity.Common;
+            rarity = TraitRarity.Default;
             if (string.IsNullOrEmpty(name)) return false;
 
             var split = name.Split(_sourceNameDelimiter);
@@ -258,6 +230,14 @@ public class TraitAssetGeneratorWindow : ExtendedEditorWindow
         if (!TryGetSourceModels(sourcePath, out var models, out var getSourceModelsResult)) { result.Add(getSourceModelsResult); return result; }
 
         if (AssetDatabase.FindAssets($"t:{nameof(TraitDefinition)}", new[] { definitionsPath }).Length == 0) { result.Add(("No definitions found at definitions folder. Generate definitions before prefabs.", MessageType.Error)); return result; }
+
+        // load material override, if any
+        Material materialOverride = null;
+        if (_materialOverride != null)
+        {
+            if (!MaterialIsValid(_materialOverride, out var materialOverridePath, out var materialOverrideValidationResult)) { result.Add(materialOverrideValidationResult); return result; }
+            else materialOverride = AssetDatabase.LoadAssetAtPath<Material>(materialOverridePath);
+        }
 
         int processCount = 0;
         int newPrefabCount = 0;
@@ -305,7 +285,7 @@ public class TraitAssetGeneratorWindow : ExtendedEditorWindow
                 newModel.transform.SetParent(newObject.transform);
 
                 newTrait.AssignDefinition(correspondingDefinition);
-                newTrait.AssignSkinnedMeshRenderer(newModel.GetComponentsInChildren<SkinnedMeshRenderer>());
+                newTrait.AssignSkinnedMeshRenderer(newModel.GetComponentsInChildren<SkinnedMeshRenderer>(), materialOverride);
 
                 // queue for saving
                 assetsToSave.Add((newObject, fullPath));
@@ -380,6 +360,23 @@ public class TraitAssetGeneratorWindow : ExtendedEditorWindow
             string path = AssetDatabase.GUIDToAssetPath(guid);
             models.Add(AssetDatabase.LoadAssetAtPath<GameObject>(path));
         }
+        return true;
+    }
+
+    private bool MaterialIsValid(Object material, out string path, out (string, MessageType) result)
+    {
+        result = default;
+
+        // validate source folder
+        path = AssetDatabase.GetAssetPath(material);
+        var asset = AssetDatabase.LoadAssetAtPath<Material>(path);
+
+        if (asset == null)
+        {
+            result = ($"{material.name} is not a valid material.", MessageType.Error);
+            return false;
+        }
+
         return true;
     }
 }

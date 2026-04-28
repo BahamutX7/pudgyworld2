@@ -84,7 +84,7 @@ public class RegistryManager : MonoBehaviour
         }
 
         bool[] errorChecks = new bool[] {
-            TryLoadIEnumerable("Traits", FilterComponent<PlayerTrait>(_traitRegistry.Prefabs), o => o.Definition.ID, o => o.Definition.DisplayName, out _registeredTraits, out string loadTraitsDebug),
+            TryLoadIEnumerable("Traits", FilterComponent<PlayerTrait>(_traitRegistry.Prefabs), getIdentifier: o => o.Definition.ID, getDisplayName: o => o.Definition.ID, out _registeredTraits, out string loadTraitsDebug),
         };
 
         return new LoadRegistryResult()

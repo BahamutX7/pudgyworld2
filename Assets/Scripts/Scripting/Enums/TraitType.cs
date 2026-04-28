@@ -6,5 +6,8 @@ public enum TraitType
     Head,
     Face,
     Body,
-    FullBody
+    FullBody,
+    Rod,
+    Bait,
+    Rope,
 }

@@ -45,6 +45,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3191e2066519119409f1e3addf5bbe26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCamera
+  _camera: {fileID: 3585033274092525707}
+  _maxDistanceFromReferencePoint: 3
   _moveSpeed: 5
   _mouseSensitivityX: 90
   _mouseSensitivityY: 60

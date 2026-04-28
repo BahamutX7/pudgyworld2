@@ -17,11 +17,24 @@ public class Player : BaseObject<Player.Input, Player.State>
 
     public Transform CameraReferencePoint => _cameraReferencePoint;
     public Transform ArmatureRootBone => _armatureRootBone;
+    public Camera Camera => PlayerCamera != null ? PlayerCamera.Camera : null;
 
-    public PlayerMovement Movement { get; private set; }
-    public PlayerCamera Camera { get; private set; }
+    public PlayerMovement PlayerMovement { get; private set; }
+    public PredictedRigidbody PredictedRigidbody { get; private set; }
+    public PlayerCamera PlayerCamera { get; private set; }
     public PlayerAnimator Animator { get; private set; }
     public Collider Collider { get; private set; }
+
+    #region Events
+    public event Action<string> AnimationTriggerRequested = delegate { };
+    public event Action<string, float> OverrideAnimationTriggerRequested = delegate { };
+    public event Action StartedFishing = delegate { };
+    public event Action ReturnToDefaultStateRequested = delegate { };
+    public void RequestAnimationTrigger(string trigger) => AnimationTriggerRequested?.Invoke(trigger);
+    public void RequestOverrideAnimationTrigger(string trigger, float duration) => OverrideAnimationTriggerRequested?.Invoke(trigger, duration);
+    public void OnStartedFishing() => StartedFishing?.Invoke();
+    public void RequestReturnToDefaultState() => ReturnToDefaultStateRequested?.Invoke();
+    #endregion
 
     private Input _localInput = new();
 
@@ -29,7 +42,8 @@ public class Player : BaseObject<Player.Input, Player.State>
     {
         base.Initialize();
 
-        Movement = GetComponent<PlayerMovement>();
+        PlayerMovement = GetComponent<PlayerMovement>();
+        PredictedRigidbody = GetComponent<PredictedRigidbody>();
         Animator = GetComponent<PlayerAnimator>();
         Collider = GetComponent<Collider>();
 
@@ -43,7 +57,7 @@ public class Player : BaseObject<Player.Input, Player.State>
 
     public void AssignCamera(PlayerCamera playerCamera)
     {
-        Camera = playerCamera;
+        PlayerCamera = playerCamera;
     }
 
     protected override void GetFinalInput(ref Input input)
@@ -67,7 +81,7 @@ public class Player : BaseObject<Player.Input, Player.State>
 
     private void ThrowSnowball()
     {
-        Animator?.SetOverrideTrigger(PlayerAnimator.THROW_TRIGGER, _throwSnowballAnimationDuration);
+        RequestOverrideAnimationTrigger(AnimationTriggerConstants.THROW_TRIGGER, _throwSnowballAnimationDuration);
 
         var origin = _handTransform ?? transform;
 
