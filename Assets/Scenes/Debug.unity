@@ -991,6 +991,42 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishingHole
   _playerRangeTrigger: {fileID: 1885091279}
+  _stepDefinitions:
+  - _type: 0
+    _durationRange:
+      x:
+        rawValue: 1084227584
+      y:
+        rawValue: 1089470464
+    _requiredClicksRange: {x: 0, y: 0}
+  - _type: 1
+    _durationRange:
+      x:
+        rawValue: 1084227584
+      y:
+        rawValue: 1092616192
+    _requiredClicksRange: {x: 0, y: 0}
+  - _type: 2
+    _durationRange:
+      x:
+        rawValue: 0
+      y:
+        rawValue: 0
+    _requiredClicksRange: {x: 10, y: 20}
+  - _type: 1
+    _durationRange:
+      x:
+        rawValue: 1084227584
+      y:
+        rawValue: 1092616192
+    _requiredClicksRange: {x: 0, y: 0}
+  - _type: 2
+    _durationRange:
+      x:
+        rawValue: 0
+      y:
+        rawValue: 0
+    _requiredClicksRange: {x: 15, y: 30}
   _renderer: {fileID: 1192378682}
   _outOfRangeColor: {r: 0.45900315, g: 0.71333843, b: 0.98490566, a: 1}
   _withinRangeColor: {r: 0.68490565, g: 0.93724847, b: 1, a: 1}

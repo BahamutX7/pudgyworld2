@@ -7,7 +7,6 @@ using UnityEngine;
 public class PlayerMovement : PredictedStateMachine
 {
     [SerializeField] private int _defaultStateIndex = 0;
-    [SerializeField] private int _fishingStateIndex = 1;
 
     public IMovementState CurrentMovementState => currentStateNode is IMovementState movementState ? movementState : null;
     public UnrestrictedMovementState CurrentUnrestrictedMovementState => currentStateNode is UnrestrictedMovementState unrestrictedMovementState ? unrestrictedMovementState : null;
@@ -21,7 +20,6 @@ public class PlayerMovement : PredictedStateMachine
 
         _player = GetComponent<Player>();
 
-        _player.StartedFishing += HandleStartedFishing;
         _player.ReturnToDefaultStateRequested += HandleReturnToDefaultStateRequested;
     }
 
@@ -31,15 +29,7 @@ public class PlayerMovement : PredictedStateMachine
 
         if (_player == null) return;
 
-        _player.StartedFishing -= HandleStartedFishing;
         _player.ReturnToDefaultStateRequested -= HandleReturnToDefaultStateRequested;
-    }
-
-    private void HandleStartedFishing()
-    {
-        if (!IndexIsValid(_fishingStateIndex)) return;
-
-        SetState(_fishingStateIndex);
     }
 
     private void HandleReturnToDefaultStateRequested()

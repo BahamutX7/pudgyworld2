@@ -28,11 +28,11 @@ public class Player : BaseObject<Player.Input, Player.State>
     #region Events
     public event Action<string> AnimationTriggerRequested = delegate { };
     public event Action<string, float> OverrideAnimationTriggerRequested = delegate { };
-    public event Action StartedFishing = delegate { };
+    public event Action<FishingStep[]> StartedFishing = delegate { };
     public event Action ReturnToDefaultStateRequested = delegate { };
     public void RequestAnimationTrigger(string trigger) => AnimationTriggerRequested?.Invoke(trigger);
     public void RequestOverrideAnimationTrigger(string trigger, float duration) => OverrideAnimationTriggerRequested?.Invoke(trigger, duration);
-    public void OnStartedFishing() => StartedFishing?.Invoke();
+    public void OnStartedFishing(FishingStep[] sequence) => StartedFishing?.Invoke(sequence);
     public void RequestReturnToDefaultState() => ReturnToDefaultStateRequested?.Invoke();
     #endregion
 

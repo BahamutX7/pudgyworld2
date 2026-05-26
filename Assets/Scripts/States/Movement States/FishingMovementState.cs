@@ -1,12 +1,15 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class FishingMovementState : RestrictedMovementState
 {
+    [SerializeField] private bool _debug = false;
     [SerializeField] private TraitDefinition _defaultRodTrait;
     [SerializeField] private TraitDefinition _defaultRopeTrait;
     [SerializeField] private TraitDefinition _defaultBaitTrait;
 
     private TraitEquipper _traitEquipper;
+    private FishingStep[] _sequence;
 
     public override void Enter()
     {
@@ -53,5 +56,14 @@ public class FishingMovementState : RestrictedMovementState
         if (_player == null) return;
 
         _traitEquipper = _player.GetComponent<TraitEquipper>();
+        _player.StartedFishing += HandleStartedFishing;
+    }
+
+    private void HandleStartedFishing(FishingStep[] sequence)
+    {
+        _sequence = sequence;
+        machine.SetState(this);
+
+        Debug.Log($"Entered fishing state with sequence: {sequence.ToCommaSeparatedString()}");
     }
 }

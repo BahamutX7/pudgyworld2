@@ -1,7 +1,9 @@
+using PurrNet.Prediction;
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class InteractableObject : MonoBehaviour, IInteractable
+public abstract class InteractableObject<TState> : PredictedIdentity<TState>, IInteractable
+    where TState : struct, IPredictedData<TState>
 {
     [SerializeField] private LocalPlayerTrigger _playerRangeTrigger;
 
