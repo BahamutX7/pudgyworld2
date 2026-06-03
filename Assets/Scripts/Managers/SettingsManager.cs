@@ -1,4 +1,5 @@
 using BlueMuffinGames.Tools.SettingsSystem;
+using System;
 using UnityEngine;
 
 public class SettingsManager : BaseSettingsManager
@@ -32,9 +33,9 @@ public class SettingsManager : BaseSettingsManager
 #warning TO-DO: Settings File Save
     }
 
-    protected override bool TryGetSavedSetting(string id, SettingDefinition.Type type, out object value)
+    protected override bool TryLoadSetting(string id, Type type, out object value)
     {
-        return base.TryGetSavedSetting(id, type, out value);
+        return base.TryLoadSetting(id, type, out value);
 
 #warning TO-DO: Settings File Read
     }

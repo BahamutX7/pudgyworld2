@@ -1,11 +1,11 @@
 {
   "dependencies": {
     "com.bluemuffingames.tools": {
-      "version": "https://github.com/echeung1008/game-development-tools.git",
+      "version": "https://github.com/echeung1008/bmg-tools.git",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "157afd536cb3e19cc3fcc3f6cb9d92e76b5612cb"
+      "hash": "d64ff37ddcf6505356d1e28d75e5346b217d636f"
     },
     "com.unity.ai.navigation": {
       "version": "2.0.11",

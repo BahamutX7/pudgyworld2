@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "com.bluemuffingames.tools": "https://github.com/echeung1008/game-development-tools.git",
+    "com.bluemuffingames.tools": "https://github.com/echeung1008/bmg-tools.git",
     "com.unity.ai.navigation": "2.0.11",
     "com.unity.collab-proxy": "2.11.4",
     "com.unity.ide.rider": "3.0.39",
